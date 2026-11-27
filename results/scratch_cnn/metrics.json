@@ -1,0 +1,170 @@
+{
+  "arch": "scratch_cnn",
+  "device": "NVIDIA GeForce RTX 3090",
+  "batch_size": 64,
+  "seed": 42,
+  "best_val_accuracy": 0.6272189349112426,
+  "test_accuracy": 0.6227810650887574,
+  "test_macro_f1": 0.6075004593393362,
+  "per_class": {
+    "stratocaster": {
+      "precision": 0.6265060240963856,
+      "recall": 0.416,
+      "f1": 0.5,
+      "support": 125
+    },
+    "telecaster": {
+      "precision": 0.5675675675675675,
+      "recall": 0.525,
+      "f1": 0.5454545454545455,
+      "support": 120
+    },
+    "les_paul": {
+      "precision": 0.627906976744186,
+      "recall": 0.7448275862068966,
+      "f1": 0.6813880126182966,
+      "support": 145
+    },
+    "sg": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5811965811965812,
+      "f1": 0.6210045662100457,
+      "support": 117
+    },
+    "offset": {
+      "precision": 0.625,
+      "recall": 0.7692307692307693,
+      "f1": 0.6896551724137931,
+      "support": 169
+    }
+  },
+  "confusion_matrix": [
+    [
+      52,
+      28,
+      4,
+      5,
+      36
+    ],
+    [
+      13,
+      63,
+      21,
+      4,
+      19
+    ],
+    [
+      0,
+      7,
+      108,
+      21,
+      9
+    ],
+    [
+      3,
+      4,
+      28,
+      68,
+      14
+    ],
+    [
+      15,
+      9,
+      11,
+      4,
+      130
+    ]
+  ],
+  "class_order": [
+    "stratocaster",
+    "telecaster",
+    "les_paul",
+    "sg",
+    "offset"
+  ],
+  "threshold_0_8": {
+    "threshold": 0.8,
+    "rejection_rate": 0.8594674556213018,
+    "accuracy_if_reject_counts_as_wrong": 0.128698224852071,
+    "accuracy_on_accepted": 0.9157894736842105,
+    "accepted": 95,
+    "total": 676
+  },
+  "n_train": 3154,
+  "n_val": 676,
+  "n_test": 676,
+  "high_confidence_mistakes": [
+    {
+      "path": "data/pilot/test/sg/werner__000767.jpg",
+      "true": "sg",
+      "pred": "les_paul",
+      "confidence": 0.9575955867767334
+    },
+    {
+      "path": "data/pilot/test/stratocaster/werner__000409.jpg",
+      "true": "stratocaster",
+      "pred": "offset",
+      "confidence": 0.9484513998031616
+    },
+    {
+      "path": "data/pilot/test/telecaster/werner__000202.jpg",
+      "true": "telecaster",
+      "pred": "les_paul",
+      "confidence": 0.9353383183479309
+    },
+    {
+      "path": "data/pilot/test/les_paul/werner__001040.jpg",
+      "true": "les_paul",
+      "pred": "offset",
+      "confidence": 0.9202430248260498
+    },
+    {
+      "path": "data/pilot/test/les_paul/werner__001162.jpg",
+      "true": "les_paul",
+      "pred": "sg",
+      "confidence": 0.8499151468276978
+    },
+    {
+      "path": "data/pilot/test/stratocaster/werner__000328.jpg",
+      "true": "stratocaster",
+      "pred": "offset",
+      "confidence": 0.838076114654541
+    },
+    {
+      "path": "data/pilot/test/stratocaster/werner__000718.jpg",
+      "true": "stratocaster",
+      "pred": "offset",
+      "confidence": 0.82818603515625
+    },
+    {
+      "path": "data/pilot/test/stratocaster/werner__000550.jpg",
+      "true": "stratocaster",
+      "pred": "telecaster",
+      "confidence": 0.8126443028450012
+    },
+    {
+      "path": "data/pilot/test/sg/werner__000171.jpg",
+      "true": "sg",
+      "pred": "les_paul",
+      "confidence": 0.7747318148612976
+    },
+    {
+      "path": "data/pilot/test/les_paul/werner__000640.jpg",
+      "true": "les_paul",
+      "pred": "offset",
+      "confidence": 0.7648392915725708
+    },
+    {
+      "path": "data/pilot/test/les_paul/werner__001077.jpg",
+      "true": "les_paul",
+      "pred": "sg",
+      "confidence": 0.7611604332923889
+    },
+    {
+      "path": "data/pilot/test/stratocaster/werner__001029.jpg",
+      "true": "stratocaster",
+      "pred": "telecaster",
+      "confidence": 0.7427586913108826
+    }
+  ]
+}

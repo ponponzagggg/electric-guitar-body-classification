@@ -1,0 +1,193 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.45cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.45em}{0.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\pagestyle{empty}
+\urlstyle{same}
+
+\definecolor{weekbg}{RGB}{242,242,242}
+\definecolor{databg}{RGB}{224,236,255}
+\definecolor{modelbg}{RGB}{224,244,224}
+\definecolor{deploybg}{RGB}{255,236,224}
+\definecolor{sharedbg}{RGB}{236,236,246}
+\definecolor{datablue}{RGB}{28,72,130}
+\definecolor{modelgreen}{RGB}{34,96,48}
+\definecolor{deployorange}{RGB}{150,72,18}
+
+\newcommand{\datawork}[1]{\cellcolor{databg}\begin{minipage}[t]{\hsize}\raggedright\footnotesize #1\end{minipage}}
+\newcommand{\modelwork}[1]{\cellcolor{modelbg}\begin{minipage}[t]{\hsize}\raggedright\footnotesize #1\end{minipage}}
+\newcommand{\deploywork}[1]{\cellcolor{deploybg}\begin{minipage}[t]{\hsize}\raggedright\footnotesize #1\end{minipage}}
+\newcommand{\sharedwork}[1]{\cellcolor{sharedbg}\begin{minipage}[t]{\hsize}\raggedright\footnotesize #1\end{minipage}}
+\newcommand{\idle}{\cellcolor{white}\begin{minipage}[t]{\hsize}\raggedright\footnotesize ---\end{minipage}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Real-Time Classification of Electric Guitar Body Shapes on an Android Device}\\[2pt]
+{\normalsize AIST4010 Foundation of Applied Deep Learning \quad Individual Proposal \quad Fall 2026}\\[1pt]
+{\normalsize Name: Thanapon Maiseaumsook \quad Student ID: 1155198036}
+\end{center}
+
+\vspace{-0.35em}
+\section{Background and objective}
+\hspace{1.5em}Electric guitar models are conventionally identified by body-shape families (for example, Stratocaster, Telecaster, and Les Paul). In a retail environment these silhouettes are readily confused, and the printed model name on a price tag is often difficult to read. Despite the practical value of automatic identification, peer-reviewed research on visual guitar-body classification remains scarce. The principal published study is Torres et al., who trained convolutional neural networks on 5{,}400 web-collected images spanning six instrument styles and reported a maximum accuracy of 75.18\%~\cite{torres2022}. A further journal study exists~\cite{ryabov}; most remaining reports are student projects or technical blogs.
+
+This project develops an on-device Android application that returns a single body-shape label for one guitar occupying the camera frame. A class is displayed only if its predicted probability exceeds 0.8; otherwise the system returns ``unknown''. This covers frames with no clearly captured guitar and guitars whose shape is not among the trained classes.
+\begin{itemize}
+\item \textbf{Customers.} A prospective buyer may identify the body-shape family of an instrument from a photograph, without relying on the price tag.
+\item \textbf{Retail staff.} Sequential scans may be aggregated into a shape-level inventory count, reducing dependence on manual tag inspection.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{guitar_six_shapes.jpg}
+\vspace{-0.4em}
+{\footnotesize The six body-shape families used as class labels. Stratocaster, Telecaster, Les Paul, and SG are iconic model names that also denote widely copied outlines; Superstrat and Offset are generic shape categories. Adjacent families illustrate why single-label classification is non-trivial.}
+\end{figure}
+
+\section{Literature review}
+\hspace{1.5em}Existing classifiers operate primarily on web product photographs rather than on in-store images captured by a mobile camera:
+\begin{itemize}
+\item Torres et al.\ remain the main peer-reviewed baseline: a maximum accuracy of 75.18\% with a compact convolutional network, and a mean accuracy of 71.21\% on RGB inputs without edge preprocessing~\cite{torres2022}.
+\item Ryabov et al.\ report 73.77\% test accuracy with MobileNetV2 on a 605-image, seven-class set; ES and SG are the principal confusion pair~\cite{ryabov}.
+\item Fine-tuned ResNet models exceed 95\% accuracy on curated Fender and Gibson product photographs; Jaguar versus Jazzmaster remains difficult~\cite{werner}.
+\item Public resources include Roboflow guitar-model collections~\cite{roboflow,kabatova} and Werner's 11-class archive~\cite{werner}. None of these sources reports real-time 8-bit integer inference on a mid-range Android neural processing unit together with a held-out store-photograph test.
+\end{itemize}
+
+\section{Scope}
+\begin{itemize}
+\item \textbf{Classes.} Six families: Stratocaster, Telecaster, Les Paul, SG, Superstrat, and Offset (Jazzmaster/Jaguar). Class selection is based on market popularity. Guitar Center lists Telecaster, Stratocaster, Les Paul, ES-335, and SG as its five most popular electrics~\cite{gcriffs}; this project retains the four solid-body shapes from that list. Reverb's 2024 electric-guitar model ranking is led by Telecaster and Stratocaster, with Les Paul and SG in the top 15 and a Jazzmaster (Offset) at rank 18~\cite{reverb2024}. Superstrat is included because Ibanez, Jackson, and Charvel---the principal Superstrat manufacturers---rank 5th, 7th, and 11th among Reverb's 2024 electric-guitar brands~\cite{reverb2024}, and a 1{,}745-response player survey placed Superstrat fourth (11.5\%) and Offset fifth (10.6\%) among body types~\cite{reddit2019}.
+\item \textbf{Hardware.}
+\begin{itemize}
+\item Training: an NVIDIA GeForce RTX~3090 graphics processing unit.
+\item Inference: an OPPO Reno10~5G (MediaTek Dimensity~7050 with neural processing unit 550~\cite{dimensity7050}), using 8-bit integer TensorFlow Lite through the Android Neural Networks API. The target latency is at most 33~ms per $224{\times}224$ frame (approximately 30 frames per second), which is an appropriate real-time budget for an on-device Android camera pipeline.
+\item Capture: the Reno10 camera, with a Canon EOS~5D Mark~II available for additional training imagery.
+\end{itemize}
+\item \textbf{Budget.} 0~HKD. Computation, devices, and public images are already available; no additional hardware, cloud rental, or paid data will be purchased.
+\end{itemize}
+
+\section{Data and method}
+\begin{itemize}
+\item \textbf{Public images} will be relabelled into the six families: the University of Washington Roboflow collection (approximately 1{,}500 images)~\cite{roboflow}, the Kabatova collection (approximately 605 images)~\cite{kabatova}, and Werner's archive if the download remains available~\cite{werner}. Duplicate and near-duplicate product photographs will be removed. A written labelling protocol will be applied, and all views of a given physical instrument will be confined to a single data split.
+\item \textbf{Own photographs} will be collected at Tom Lee Music chain stores in Hong Kong, subject to staff permission and under shop lighting. Photographs captured with a mobile telephone will be held out of training and used as the evaluation set. The collection target is at least 200 cleaned images per class.
+\item \textbf{Training.} Inputs will be padded to $224{\times}224$ and subjected to modest geometric and photometric augmentation. RGB will serve as the primary representation; one ablation will compare background removal or body-only cropping. Models will be implemented in PyTorch on the RTX~3090: a multilayer perceptron baseline, a convolutional network trained from scratch, MobileNetV3-Small (a candidate for on-device deployment), and ResNet-18 (an accuracy reference). Classification heads will be trained first, after which later blocks will be fine-tuned.
+\item \textbf{Runtime.} If the highest class probability exceeds 0.8, that class is returned; otherwise the system returns ``unknown''. Accepted scans will be accumulated into a shape-level inventory tally.
+\end{itemize}
+
+\section{Evaluation targets}
+\begin{itemize}
+\item Accuracy of at least 0.85 on held-out telephone photographs of the six classes, using the 0.8 decision rule (an ``unknown'' prediction on a labelled in-class image is counted as incorrect).
+\item A confusion matrix, per-class $F_1$, and Grad-CAM visualisations will be reported.
+\item 8-bit integer inference of at most 33~ms per $224{\times}224$ frame on the Reno10 neural processing unit (batch size 1, after warm-up, Neural Networks API; model time exclusive of camera preview).
+\end{itemize}
+
+\section{Schedule}
+Workstreams proceed in parallel. The mid-term report due on 5~November is an intermediate snapshot, not the conclusion of data collection.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\aboverulesep}{0.15ex}
+\setlength{\belowrulesep}{0.1ex}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{} >{\columncolor{weekbg}\bfseries\raggedright\arraybackslash}p{1.55cm} *{3}{>{\raggedright\arraybackslash}X} @{}}
+\toprule
+Dates & \cellcolor{databg}\textcolor{datablue}{\textbf{Data}} & \cellcolor{modelbg}\textcolor{modelgreen}{\textbf{Model}} & \cellcolor{deploybg}\textcolor{deployorange}{\textbf{Deploy}} \\
+\midrule
+17--31 Oct &
+\datawork{\textbf{Literature review} and labelling protocol. Acquire public collections; remove duplicates and relabel a pilot subset.} &
+\modelwork{\textbf{Baselines.} Multilayer perceptron and compact convolutional network on the pilot split (RTX~3090).} &
+\deploywork{\textbf{Preparation.} Review the TensorFlow Lite Android camera example and Neural Networks API configuration on the Reno10.} \\
+\midrule
+1--15 Nov &
+\datawork{\textbf{Curation} continues. Tom Lee acquisition; construct the held-out telephone test set. \textbf{Mid-term (5 Nov):} protocol and pilot confusion matrix.} &
+\modelwork{\textbf{Transfer learning.} MobileNetV3-Small and ResNet-18, updated as additional photographs become available.} &
+\idle \\
+\midrule
+16--30 Nov &
+\datawork{\textbf{Finalise} training and test partitions. Telephone photographs remain the held-out test set and are not used for training.} &
+\modelwork{\textbf{Analysis.} Background or body-crop ablation, Grad-CAM, and confusion matrix.} &
+\deploywork{\textbf{On-device evaluation.} 8-bit TensorFlow Lite export; measure 33~ms neural-processing-unit latency; camera demonstration.} \\
+\midrule
+1--10 Dec &
+\sharedwork{\textbf{Deliverables.} Source code, dataset documentation, slides, and final report (due 10 Dec); presentation 2--3 Dec.} &
+\modelwork{\textbf{Selection} of the best-performing model for deployment.} &
+\deploywork{\textbf{Interface} refinement (class label if probability exceeds 0.8, otherwise unknown; inventory tally).} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{-0.2em}
+{\footnotesize \textbf{Risks.} Web-image label noise; domain shift between studio product photographs and retail displays; residual confusion among adjacent body families. Should latency exceed 33~ms, input resolution or network width will be reduced and the accuracy--latency trade-off will be reported.}
+
+\begin{thebibliography}{11}
+\footnotesize
+\raggedright
+\setlength{\itemsep}{0.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{torres2022}
+C.~Torres, C.~I.~Gonz\'alez, and G.~E.~Martinez.
+Fuzzy edge-detection as a preprocessing layer in deep neural networks for guitar classification.
+\textit{Sensors}, 22(15):5892, 2022.
+
+\bibitem{ryabov}
+I.~D.~Ryabov, T.~E.~Lugovaia, and V.~K.~Denisenko.
+Classification of electric guitar types using MobileNetV2 and transfer learning.
+\textit{Management. Economics. Informatics}, 2(1):219--241, 2026.
+\url{https://meijournal.ru/MEI/article/view/388203}.
+
+\bibitem{werner}
+C.~Werner.
+Guitar classification revisited, and the AxeNet guitar classifier.
+\url{https://www.christianwerner.net/tech/Guitar-classification-revisited/}.
+
+\bibitem{roboflow}
+University of Washington.
+guitars-recognition-system.
+Roboflow Universe, 2023.
+\url{https://universe.roboflow.com/university-of-washington-4vqde/guitars-recognition-system}.
+
+\bibitem{kabatova}
+A.~Kabatova.
+What guitar is it?
+Roboflow Universe, 2023.
+\url{https://universe.roboflow.com/anna-kabatova-jvgw3/what-guitar-is-it}.
+
+\bibitem{gcriffs}
+Guitar Center.
+Top 5 most popular electric guitars.
+\url{https://www.guitarcenter.com/riffs/buying-guides/guitars/the-5-most-popular-electric-guitars}.
+
+\bibitem{reverb2024}
+Reverb.
+The best-selling guitars of 2024.
+\url{https://reverb.com/news/best-selling-guitars-of-2024}.
+
+\bibitem{reddit2019}
+[OC] RESULTS: Favourite electric guitar body types.
+r/Guitar, 2019.
+\url{https://www.reddit.com/r/Guitar/comments/bfvf1m/ocresults_favourite_electric_guitar_body_types/}.
+
+\bibitem{dimensity7050}
+MediaTek.
+Dimensity 7050, NPU 550.
+\url{https://www.mediatek.com/products/smartphones/mediatek-dimensity-7050}.
+\end{thebibliography}
+
+\end{document}

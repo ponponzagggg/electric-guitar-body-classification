@@ -1,0 +1,12 @@
+AIST4010 milestone, AI-use note
+Thanapon Maiseaumsook, 1155198036
+6 November 2026
+
+Graded file: milestone.pdf
+Own draft: milestone_own.pdf
+
+Cursor was used to prepare the pilot split, train the two networks, and draft both reports from the saved logs. The counts, accuracies, confusion-matrix entries, and figure come from data/processed/pilot/summary.json and results/mobilenet_v3_small/metrics.json and results/scratch_cnn/metrics.json.
+
+milestone_own.pdf is the plainer draft, written in the first person. milestone.pdf is the polished version of that same experiment. The polish covers the wording of the Introduction, Related Work, Data, Approach, and Preliminary Results. It does not change the numbers. The Approach section in both files includes an augmentation figure of one Stratocaster and a bullet list of the training settings. No hyperparameter grid was run; the validation split selected the checkpoint.
+
+Please grade milestone.pdf. Both files are included because Lecture 1 asks for the own draft as well as the polished report.

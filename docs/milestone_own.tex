@@ -1,0 +1,187 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.42cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.15em,itemsep=0.2pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.42em}{0.18em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.20em}
+\pagestyle{empty}
+\urlstyle{same}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{4pt}
+\setlength{\floatsep}{4pt}
+\setlength{\intextsep}{4pt}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Real-Time Classification of Electric Guitar Body Shapes on an Android Device}\\[2pt]
+{\normalsize AIST4010 \quad Milestone report, own draft \quad 6 November 2026}\\[1pt]
+{\normalsize Thanapon Maiseaumsook \quad 1155198036}
+\end{center}
+
+\vspace{-0.45em}
+\section{Introduction}
+\hspace{1.5em}I am building a phone tool that names the body shape of one electric guitar in the camera. The six families I care about are Stratocaster, Telecaster, Les Paul, SG, Superstrat, and Offset (Jazzmaster or Jaguar). In a shop those outlines get mixed up, and the name on the price tag is hard to read. The tool should show a class only if the probability is over 0.8, and say ``unknown'' otherwise. That covers an empty frame and a guitar I did not train on. Shoppers can use it instead of the tag. Staff can add up the accepted scans as a shape count. The end goal is at least 0.85 accuracy on my own phone photos from Tom Lee, and at most 33\,ms per frame on the Reno10 NPU. This report is only the pilot: how I labelled the public images, and what two networks did on that set. Superstrat is still in the plan. It is not in the data I trained on.
+
+\section{Related work}
+\hspace{1.5em}There are not many papers that classify guitar bodies from photos, and I should not treat their percentages as the same task. Torres et al.\ used 5{,}400 web images and six styles that include acoustic guitar and ukulele as well as Les Paul, Telecaster, Stratocaster, and a broad double-cut class. Their best accuracy was 75.18\% when they added fuzzy edges, and the RGB mean was 71.21\%~\cite{torres2022}. Ryabov et al.\ used MobileNetV2 on Kabatova's set of 605 images and seven classes, and got 73.77\%. Most of the mistakes were ES versus SG~\cite{ryabov,kabatova}. Werner fine-tuned ResNet-34 on the eleven-class archive I use below and got about 95\% on product photos. Jaguar versus Jazzmaster was hard, and so was ES versus Les Paul. His earlier Les Paul versus Stratocaster net was also about 95\%~\cite{werner,wernerbinary,he2016}.
+
+Other write-ups are projects and blogs, but they show the same problems. Wilkens scraped seven body types from Reverb. A network he built from scratch was above 80\% on some classes, and VGG-16 transfer learning was above 90\%. Classes with fewer photos did worse~\cite{wilkens}. GuitarDetect is useful to me because it does list Superstrat, along with Stratocaster, Telecaster, Les Paul, SG, Explorer, and Flying V~\cite{guitardetect}. Sengupta's note is mostly about overfitting when the net is large and the scrape is small~\cite{sengupta}. Tono et al.\ do not classify the body. They segment ``guitar'' versus ``not guitar'' in concert photos, and HRNet worked best for them. I still cite them because a player, a stand, or a second guitar is exactly what I will see in a shop~\cite{tono2020}.
+
+For this pilot I picked MobileNetV3-Small as the model I might later put on the phone. It comes from the same family as MobileNetV2~\cite{howard2019,sandler2018}. I start it from ImageNet weights~\cite{deng2009}. The second model is a small convolutional net with no pretraining, so I can see what ImageNet is worth. I have not trained ResNet-18 yet, and I have not run Grad-CAM yet~\cite{he2016,selvaraju2017}.
+
+\section{Data}
+\hspace{1.5em}I trained on Werner's public archive: 8{,}500 images, eleven folders, already saved at $299{\times}299$~\cite{werner}. I did not add the University of Washington Roboflow set or Kabatova's set. Both need a logged-in zip download, and I did not have that export in this run~\cite{roboflow,kabatova}. I kept Stratocaster (919), Telecaster (876), Les Paul (1{,}039), and SG (847). I merged Jaguar (607) and Jazzmaster (662) into Offset. I dropped Mustang, ES, Explorer, Firebird, and Flying V, which is 3{,}550 images. There is no Superstrat folder.
+
+I removed 74 exact duplicate files and 370 near-duplicates (a 16-by-16 difference hash, distance at most 8) before splitting. Ten of those near-duplicates were the same photo filed under two families. After that I had 4{,}506 images: Offset 1{,}124, Les Paul 968, Stratocaster 835, Telecaster 801, SG 778. The split is stratified by image, seed 42: 3{,}154 train, 676 validation, 676 test. I cannot keep every photo of one physical guitar in one split, because the archive does not say which guitar is which. I looked at 20 random images per class. Almost all of them really are that body. The bad frames are a player, a case, two guitars at once, or a caption pasted on the photo.
+
+\section{Approach}
+\hspace{1.5em}I augment each training image on the fly. Figure~\ref{fig:aug} is the same Stratocaster under each transform, and one draw of all of them together. Validation and test images are only letterboxed to $224{\times}224$. Werner's files are already square, so that adds no border.
+
+I did not search a grid. The validation split is what I tune with. In each stage the learning rate follows a cosine schedule. I stop after five epochs with no gain in validation accuracy, and I test the epoch with the best validation accuracy. The two learning rates are the usual head-then-fine-tune pair~\cite{howard2019}.
+\begin{itemize}
+\item Input: $224{\times}224$. Normalization: ImageNet mean and standard deviation.
+\item Crop: area scale 0.75--1, aspect ratio 0.75--1.33.
+\item Flip: horizontal, probability 0.5.
+\item Colour jitter: brightness, contrast, and saturation 0.2; hue 0.02.
+\item Rotation: up to 10 degrees.
+\item Loss: cross-entropy. Optimizer: AdamW, weight decay $10^{-4}$.
+\item Batch size 64. Seed 42. PyTorch 2.6 on an RTX 3090.
+\item MobileNetV3-Small head: ImageNet initialization, backbone frozen, learning rate $10^{-3}$, 8 epochs.
+\item MobileNetV3-Small fine-tune: backbone unfrozen, learning rate $10^{-4}$, at most 22 epochs (stopped at 19).
+\item Scratch CNN: stride-2 channels 32, 64, 128, 256, 256; dropout 0.3; learning rate $10^{-3}$; 30 epochs.
+\end{itemize}
+I do not use the 0.8 cutoff while training. On the test set, a top probability below 0.8 counts as wrong, and I also report how often that happens. The pilot has no real ``unknown'' photos.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../results/figure_aug.pdf}
+\caption{One Stratocaster. Crop, flip, colour, and rotation are separate; Combined applies all four. The colour panel uses the top of the jitter range so the shift is visible.}
+\label{fig:aug}
+\end{figure}
+
+\section{Preliminary results}
+\hspace{1.5em}MobileNetV3-Small gets test accuracy 0.936 and macro-$F_1$ 0.934. Its best validation accuracy is 0.935. The scratch net gets 0.623 and 0.608, with best validation accuracy 0.627. Random guessing on five classes would be 0.20. Fine-tuning stopped at epoch 19. At the end, training accuracy was about 0.985 and validation accuracy about 0.933, so the training number is a bit high, but the test number agrees with validation. The scratch net used all 30 epochs. Training and validation stay near each other, around 0.62, so it is not memorizing the training set. It is just a weak net next to an ImageNet MobileNet.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+Model & Test acc. & Macro-$F_1$ & Best val.\ acc. \\
+\midrule
+MobileNetV3-Small & 0.936 & 0.934 & 0.935 \\
+Scratch CNN & 0.623 & 0.608 & 0.627 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../results/figure_results.pdf}
+\caption{Validation accuracy, and the test confusion matrices. Each row is the true class.}
+\end{figure}
+
+MobileNet $F_1$ by class is Offset 0.956, Stratocaster 0.949, Les Paul 0.936, SG 0.917, Telecaster 0.913. Telecaster recall is 0.875: 6 of 120 go to Stratocaster and 4 go to Offset. SG and Les Paul swap 6 and 4 errors. The scratch net recalls only 0.416 of Stratocasters (36 of 125 to Offset, 28 to Telecaster). I opened high-confidence mistakes and the labels still look right: a Telecaster in a case called Offset, and an SG called Les Paul. Offset is my biggest class (1{,}124 images), which matches the scratch net calling Strats ``Offset''. MobileNet does not lean that way.
+
+If I apply the 0.8 rule, MobileNet refuses 0.102 of the in-class test images, and accuracy drops from 0.936 to 0.882. On the images it does accept, accuracy is 0.982. The scratch net refuses 0.859 of the test set, so the rule gives it 0.129 even though its argmax accuracy is 0.623. I should not use that cutoff until the model is already sure. None of this is the 0.85 phone-photo target. These are catalogue pictures, two views of one guitar may be split across train and test, and I have not measured Superstrat, shop light, or phone latency.
+
+Next I need Superstrat photos and a Tom Lee phone set that I never train on. I also still want the two Roboflow zips. On the model side I will train ResNet-18 on this same split, then use Grad-CAM on the Telecaster--Offset and SG--Les Paul errors~\cite{he2016,selvaraju2017}. The 8-bit export and the 33\,ms timing come after I pick a model.
+
+\clearpage
+\begin{thebibliography}{99}
+\footnotesize
+\raggedright
+\setlength{\itemsep}{0.4pt}
+\setlength{\parsep}{0pt}
+\bibitem{torres2022}
+C.~Torres, C.~I.~Gonz\'alez, and G.~E.~Martinez.
+Fuzzy edge-detection as a preprocessing layer in deep neural networks for guitar classification.
+\textit{Sensors}, 22(15):5892, 2022.
+
+\bibitem{ryabov}
+I.~D.~Ryabov, T.~E.~Lugovaia, and V.~K.~Denisenko.
+Classification of electric guitar types using MobileNetV2 and transfer learning.
+\textit{Management. Economics. Informatics}, 2(1):219--241, 2026.
+
+\bibitem{kabatova}
+A.~Kabatova.
+What guitar is it?
+Roboflow Universe, 2023.
+\url{https://universe.roboflow.com/anna-kabatova-jvgw3/what-guitar-is-it}.
+
+\bibitem{werner}
+C.~Werner.
+Guitar classification revisited, and the AxeNet guitar classifier.
+\url{https://www.christianwerner.net/tech/Guitar-classification-revisited/}.
+
+\bibitem{wernerbinary}
+C.~Werner.
+Is this a Les Paul or is this a Strat?
+\url{https://www.christianwerner.net/tech/Is-this-a-Les-Paul-or-is-it-a-Strat/}.
+
+\bibitem{wilkens}
+M.~Wilkens.
+deep-rocking: electric guitar body classification.
+\url{https://github.com/mwilkens1/deep-rocking}.
+
+\bibitem{guitardetect}
+GuitarDetect: guitar type classification.
+\url{https://github.com/m0saan/GuitarDetect}.
+
+\bibitem{sengupta}
+D.~Sengupta.
+Electric guitar classification using CNNs.
+\url{https://debadri3.medium.com/electric-guitar-classification-using-cnns-deep-learning-1f6068e6c110}.
+
+\bibitem{tono2020}
+I.~Tono, J.~Gallego, Z.~\'Swiderska-Chadaj, and M.~Slater.
+Guitar segmentation in RGB images using convolutional neural networks.
+\textit{Proc.\ CPEE}, 2020.
+doi:10.1109/CPEE50798.2020.9238720.
+
+\bibitem{howard2019}
+A.~Howard et al.
+Searching for MobileNetV3.
+\textit{Proc.\ ICCV}, 2019.
+
+\bibitem{sandler2018}
+M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C.~Chen.
+MobileNetV2: Inverted residuals and linear bottlenecks.
+\textit{Proc.\ CVPR}, 2018.
+
+\bibitem{deng2009}
+J.~Deng, W.~Dong, R.~Socher, L.-J.~Li, K.~Li, and L.~Fei-Fei.
+ImageNet: A large-scale hierarchical image database.
+\textit{Proc.\ CVPR}, 2009.
+
+\bibitem{he2016}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun.
+Deep residual learning for image recognition.
+\textit{Proc.\ CVPR}, 2016.
+
+\bibitem{selvaraju2017}
+R.~R.~Selvaraju, M.~Cogswell, A.~Das, R.~Vedantam, D.~Parikh, and D.~Batra.
+Grad-CAM: Visual explanations from deep networks via gradient-based localization.
+\textit{Proc.\ ICCV}, 2017.
+
+\bibitem{roboflow}
+University of Washington.
+guitars-recognition-system.
+Roboflow Universe, 2023.
+\url{https://universe.roboflow.com/university-of-washington-4vqde/guitars-recognition-system}.
+\end{thebibliography}
+
+\end{document}
