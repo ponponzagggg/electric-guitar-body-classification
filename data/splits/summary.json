@@ -1,0 +1,86 @@
+{
+  "seed": 42,
+  "datasets": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "classes": [
+    "stratocaster",
+    "telecaster",
+    "les_paul",
+    "sg",
+    "superstrat",
+    "offset"
+  ],
+  "test_fraction": 0.1,
+  "folds": 5,
+  "duplicate_rule": "same mode, width, height, and every pixel value",
+  "compiled": 4478,
+  "unreadable": 0,
+  "duplicate_groups": 1155,
+  "duplicate_images_removed": 1234,
+  "label_conflict_groups": 5,
+  "label_conflict_images_removed": 17,
+  "after_dedupe": 3227,
+  "guitar_count": {
+    "1": 2883,
+    "0": 217,
+    "2": 63,
+    "3": 52,
+    "4": 9,
+    "6": 3
+  },
+  "one_guitar": 2883,
+  "dropped_guitar_count": 344,
+  "pool": 1687,
+  "dropped_class": 1196,
+  "pool_per_class": {
+    "stratocaster": 373,
+    "telecaster": 264,
+    "les_paul": 441,
+    "sg": 266,
+    "superstrat": 308,
+    "offset": 35
+  },
+  "pool_per_dataset": {
+    "7": 1002,
+    "9": 452,
+    "10": 88,
+    "11": 71,
+    "12": 20,
+    "13": 54
+  },
+  "test": 169,
+  "test_per_class": {
+    "stratocaster": 37,
+    "telecaster": 26,
+    "les_paul": 44,
+    "sg": 27,
+    "superstrat": 31,
+    "offset": 4
+  },
+  "after_test_per_class": {
+    "stratocaster": 336,
+    "telecaster": 238,
+    "les_paul": 397,
+    "sg": 239,
+    "superstrat": 277,
+    "offset": 31
+  },
+  "cv_per_class": 30,
+  "per_fold_per_class": 6,
+  "cv": 180,
+  "dropped_for_balance": {
+    "stratocaster": 306,
+    "telecaster": 208,
+    "les_paul": 367,
+    "sg": 209,
+    "superstrat": 247,
+    "offset": 1
+  }
+}
