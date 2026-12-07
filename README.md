@@ -125,7 +125,7 @@ Training settings:
 
 Re-scoring the saved checkpoints with this code reproduces every float test number and confusion matrix in the table. Retraining gives close but not identical curves (Base CNN epoch-1 validation accuracy 0.282 against 0.304 in the saved log) because some cuDNN kernels are non-deterministic. The checkpoints were trained on an RTX 3060 Laptop GPU.
 
-`evaluate_tflite.py` reproduces `quant_test.json` for Base CNN, MobileNetV3-Small, ResNet-18 and VGG-16. MobileNetV3-Small's int8 graph cannot be prepared by XNNPACK, so the script falls back to the reference kernels for it. The phone script `bench_phone.ps1` was rebuilt from the flags recorded in `results/device_bench/bench_mean.txt`.
+`evaluate_tflite.py` reproduces `quant_test.json` for Base CNN, MobileNetV3-Small, ResNet-18 and VGG-16. MobileNetV3-Small's int8 graph cannot be prepared by XNNPACK, so the script falls back to the reference kernels for it. With XNNPACK, ConvNeXt-Tiny scores 0.942 instead of the stored 0.953; `--reference` forces the reference kernels, which are slow for the larger models. The phone script `bench_phone.ps1` was rebuilt from the flags recorded in `results/device_bench/bench_mean.txt`.
 
 ## Android app
 
