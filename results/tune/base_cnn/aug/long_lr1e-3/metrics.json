@@ -1,0 +1,88 @@
+{
+  "model": "BaseCNN",
+  "image_size": 128,
+  "device": "cuda",
+  "seed": 42,
+  "best_epoch": 20,
+  "best_val_macro_f1": 0.6380977264918049,
+  "class_weights": {
+    "stratocaster": 0.8064272403717041,
+    "telecaster": 0.8699021339416504,
+    "les_paul": 0.7255101799964905,
+    "sg": 0.8748974800109863,
+    "superstrat": 6.77142858505249,
+    "offset": 1.0622509717941284
+  },
+  "hyperparameters": {
+    "epochs": 20,
+    "patience": 6,
+    "lr": 0.001
+  },
+  "augmentation": {
+    "enabled": true,
+    "train": {
+      "random_resized_crop": {
+        "scale": [
+          0.75,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ]
+      },
+      "horizontal_flip_p": 0.5,
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2,
+        "hue": 0.02
+      },
+      "rotation_degrees": 10,
+      "fill": 0
+    },
+    "eval": "resize"
+  },
+  "input": "full frame resized to 128, not cropped to the body box",
+  "test_loss": 1.061839498811298,
+  "test_acc": 0.6222222222222222,
+  "test_macro_f1": 0.6178010360219157,
+  "per_class": {
+    "stratocaster": {
+      "precision": 0.6111111111111112,
+      "recall": 0.44,
+      "f1": 0.5116279069767442,
+      "support": 75
+    },
+    "telecaster": {
+      "precision": 0.6818181818181818,
+      "recall": 0.4,
+      "f1": 0.5042016806722689,
+      "support": 75
+    },
+    "les_paul": {
+      "precision": 0.6621621621621622,
+      "recall": 0.6533333333333333,
+      "f1": 0.6577181208053691,
+      "support": 75
+    },
+    "sg": {
+      "precision": 0.8153846153846154,
+      "recall": 0.7066666666666667,
+      "f1": 0.757142857142857,
+      "support": 75
+    },
+    "superstrat": {
+      "precision": 0.4714285714285714,
+      "recall": 0.88,
+      "f1": 0.6139534883720931,
+      "support": 75
+    },
+    "offset": {
+      "precision": 0.6712328767123288,
+      "recall": 0.6533333333333333,
+      "f1": 0.6621621621621622,
+      "support": 75
+    }
+  }
+}

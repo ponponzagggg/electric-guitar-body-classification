@@ -1,0 +1,3145 @@
+
+===== base_cnn cpu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000079ccc3a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/base_cnn.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 10 out of 10 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 
+0 (main).
+INFO: The input model file size (MB): 0.255592
+INFO: Initialized session in 14.701ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=3398 curr=1470 min=1470 max=3519 avg=2619.2 std=929 p5=1470 median=3203 p95=3519
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=1796 curr=2210 min=1290 max=2210 avg=1764 std=406 p5=1290 median=1796 p95=2210
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 14.70 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       3.40 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         2.62 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      1.76 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      1.29 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      2.21 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      0.41
+INFO: [benchmark_litert_model.h:115] Throughput:           26.57 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    0.00 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000079ccc3a1a0, name=CpuAccelerator
+
+
+===== base_cnn npu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007202a3a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/base_cnn.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiled_model.cc:2015] Flatbuffer model initialized from cached model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litert_plugins/libLiteRtDispatch_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [dispatch_api.cc:133] Neuron SDK version: 8.2.10
+INFO: [dispatch_api.cc:368] Runtime compatibility check: Neuron SDK version 8.2.10
+INFO: [compiled_model.cc:1456] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize main
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 
+(main).
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:112] There are 1 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+INFO: [litert_dispatch_invocation_context.cc:355] Released file-backed pages of 338454 bytes of MediaTek bytecode
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [benchmark_litert_model.cc:414] 
+==== Delegate partition report (primary subgraph) ====
+Execution plan (1 entries):
+  [   0] node    1 DELEGATE(DispatchDelegate) replaces 1 node(s)
+Partitions: 1 delegate partition(s) covering 1 node(s); 0 fallback node(s) in 0 island(s)
+Boundary traffic (CPU <-> delegate):
+  partition 0: plan[0] DispatchDelegate (1 node(s)) in=49152 B out=6 B
+  total: in=49152 B out=6 B all=49158 B (delegate->delegate: 0 B)
+PARTITION_REPORT partitions=1 delegated_nodes=1 fallback_nodes=0 boundary_bytes=49158 inter_partition_bytes=0 
+dynamic_boundary_tensors=0
+INFO: The input model file size (MB): 0.255592
+INFO: Initialized session in 404.19ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=7276 curr=2854 min=2350 max=7276 avg=3888.6 std=1874 p5=2350 median=2854 p95=7276
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=3417 curr=2353 min=2353 max=3907 avg=2918 std=630 p5=2353 median=2548 p95=3907
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 404.19 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       7.28 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         3.89 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      2.92 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      2.35 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      3.91 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      0.63
+INFO: [benchmark_litert_model.h:115] Throughput:           16.06 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    0.00 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007202a3a200, name=NpuAccelerator
+
+
+===== mobilenet_v3_small cpu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000077fb23a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/mobilenet_v3_small.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 86 out of 113 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 55 partitions for 
+subgraph 0 (main).
+ERROR: failed to create XNNPACK runtime
+INFO: The input model file size (MB): 1.84318
+INFO: Initialized session in 12.57ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=1340 curr=36 min=36 max=1340 avg=311 std=514 p5=36 median=50 p95=1340
+
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000077fb23a1a0, name=CpuAccelerator
+
+
+===== mobilenet_v3_small npu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000750983a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/mobilenet_v3_small.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:1159] Applying plugin with SDK version: np8.2.10
+INFO: [compiler_plugin.cc:913] SoC model name is not specified
+INFO: [compiler_plugin.cc:1222] Registered 10 transformations.
+INFO: [compiler_plugin.cc:1229] Applied transformations.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:623] Partition strategy: 0
+INFO: [compiler_plugin.cc:846] Partitioned subgraph<0>, selected 104 ops, from a total of 113 ops. resulted in 10 
+partitions.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:739] Starting MediaTek Compilation for 10 subgraphs, soc_model=(null)
+INFO: [compiler_plugin.cc:747] Recording Neuron SDK version in bytecode: 8.2.10
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 11
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 12
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 13
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 14
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 15
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 16
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 17
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [fully_connected_op_legalization.cc:51] Legalize Fully Connected
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [fully_connected_op_legalization.cc:51] Legalize Fully Connected
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [fully_connected_op_legalization.cc:51] Legalize Fully Connected
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [compiled_model.cc:2045] 1 compiler plugins were applied successfully: MediaTek compiler plugin (ver 0.1.0)
+INFO: [compiled_model.cc:2067] JIT compilation changed model, reserializing...
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litert_plugins/libLiteRtDispatch_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [dispatch_api.cc:133] Neuron SDK version: 8.2.10
+INFO: [dispatch_api.cc:368] Runtime compatibility check: Neuron SDK version 8.2.10
+INFO: [compiled_model.cc:1456] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize main
+VERBOSE: Replacing 10 out of 19 node(s) with delegate (DispatchDelegate) node, yielding 19 partitions for subgraph 0 
+(main).
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000750983a200, name=NpuAccelerator
+
+
+===== resnet18 cpu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007341a3a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/resnet18.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 36 out of 36 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 
+0 (main).
+INFO: The input model file size (MB): 11.3185
+INFO: Initialized session in 45.417ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=27228 curr=15442 min=15442 max=27228 avg=18567.6 std=4499 p5=15442 median=15821 p95=27228
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=14929 curr=16060 min=14929 max=17041 avg=16121.2 std=745 p5=14929 median=16060 p95=17041
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 45.42 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       27.23 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         18.57 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      16.12 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      14.93 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      17.04 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      0.74
+INFO: [benchmark_litert_model.h:115] Throughput:           8.90 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    0.00 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007341a3a1a0, name=CpuAccelerator
+
+
+===== resnet18 npu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000071b683a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/resnet18.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiled_model.cc:2015] Flatbuffer model initialized from cached model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litert_plugins/libLiteRtDispatch_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [dispatch_api.cc:133] Neuron SDK version: 8.2.10
+INFO: [dispatch_api.cc:368] Runtime compatibility check: Neuron SDK version 8.2.10
+INFO: [compiled_model.cc:1456] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize main
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 
+(main).
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:112] There are 1 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+INFO: [litert_dispatch_invocation_context.cc:355] Released file-backed pages of 11617986 bytes of MediaTek bytecode
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [benchmark_litert_model.cc:414] 
+==== Delegate partition report (primary subgraph) ====
+Execution plan (1 entries):
+  [   0] node    1 DELEGATE(DispatchDelegate) replaces 1 node(s)
+Partitions: 1 delegate partition(s) covering 1 node(s); 0 fallback node(s) in 0 island(s)
+Boundary traffic (CPU <-> delegate):
+  partition 0: plan[0] DispatchDelegate (1 node(s)) in=150528 B out=6 B
+  total: in=150528 B out=6 B all=150534 B (delegate->delegate: 0 B)
+PARTITION_REPORT partitions=1 delegated_nodes=1 fallback_nodes=0 boundary_bytes=150534 inter_partition_bytes=0 
+dynamic_boundary_tensors=0
+INFO: The input model file size (MB): 11.3185
+INFO: Initialized session in 206.435ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=15104 curr=46298 min=10147 max=46298 avg=18664.2 std=13929 p5=10147 median=11267 p95=46298
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=7421 curr=7531 min=7160 max=7531 avg=7410.6 std=133 p5=7160 median=7425 p95=7531
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 206.44 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       15.10 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         18.66 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      7.41 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      7.16 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      7.53 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      0.13
+INFO: [benchmark_litert_model.h:115] Throughput:           19.37 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    0.00 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000071b683a200, name=NpuAccelerator
+
+
+===== vgg16 cpu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007bfaa3a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/vgg16.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 23 out of 24 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for subgraph 
+0 (main).
+INFO: The input model file size (MB): 134.631
+INFO: Initialized session in 485.113ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=147929 curr=114466 min=113070 max=147929 avg=123068 std=12836 p5=113070 median=117460 p95=147929
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=115706 curr=114291 min=114291 max=130338 avg=119924 std=5629 p5=114291 median=119238 p95=130338
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 485.11 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       147.93 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         123.07 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      119.92 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      114.29 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      130.34 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      5.63
+INFO: [benchmark_litert_model.h:115] Throughput:           1.20 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    276.79 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007bfaa3a1a0, name=CpuAccelerator
+
+
+===== vgg16 npu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:9 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007b5bc3a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/vgg16.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiled_model.cc:2015] Flatbuffer model initialized from cached model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litert_plugins/libLiteRtDispatch_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [dispatch_api.cc:133] Neuron SDK version: 8.2.10
+INFO: [dispatch_api.cc:368] Runtime compatibility check: Neuron SDK version 8.2.10
+INFO: [compiled_model.cc:1456] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize main
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 
+(main).
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:112] There are 1 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+INFO: [litert_dispatch_invocation_context.cc:355] Released file-backed pages of 136582306 bytes of MediaTek bytecode
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [benchmark_litert_model.cc:414] 
+==== Delegate partition report (primary subgraph) ====
+Execution plan (1 entries):
+  [   0] node    1 DELEGATE(DispatchDelegate) replaces 1 node(s)
+Partitions: 1 delegate partition(s) covering 1 node(s); 0 fallback node(s) in 0 island(s)
+Boundary traffic (CPU <-> delegate):
+  partition 0: plan[0] DispatchDelegate (1 node(s)) in=150528 B out=6 B
+  total: in=150528 B out=6 B all=150534 B (delegate->delegate: 0 B)
+PARTITION_REPORT partitions=1 delegated_nodes=1 fallback_nodes=0 boundary_bytes=150534 inter_partition_bytes=0 
+dynamic_boundary_tensors=0
+INFO: The input model file size (MB): 134.631
+INFO: Initialized session in 551.462ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=78664 curr=34193 min=33428 max=78664 avg=42831.8 std=17917 p5=33428 median=33990 p95=78664
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=36135 curr=34822 min=34822 max=37107 avg=36077.4 std=767 p5=34822 median=36135 p95=37107
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 551.46 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       78.66 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         42.83 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      36.08 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      34.82 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      37.11 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      0.77
+INFO: [benchmark_litert_model.h:115] Throughput:           3.98 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       279.21 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    279.21 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007b5bc3a200, name=NpuAccelerator
+
+
+===== mobilenet_v3_small cpu-noxnn =====
+INFO: STARTING!
+WARN: Unconsumed cmdline flags: --use_xnnpack=false
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:11 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000728743a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/mobilenet_v3_small.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 86 out of 113 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 55 partitions for 
+subgraph 0 (main).
+ERROR: failed to create XNNPACK runtime
+INFO: The input model file size (MB): 1.84318
+INFO: Initialized session in 28.389ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Node number 117 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+INFO: count=5 first=1933 curr=463 min=456 max=1933 avg=768.8 std=582 p5=456 median=463 p95=1933
+
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000728743a1a0, name=CpuAccelerator
+
+
+===== mobilenet_v3_small npu-partial =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:11 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000704c63a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000704c63a260, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/mobilenet_v3_small.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:1159] Applying plugin with SDK version: np8.2.10
+INFO: [compiler_plugin.cc:913] SoC model name is not specified
+INFO: [compiler_plugin.cc:1222] Registered 10 transformations.
+INFO: [compiler_plugin.cc:1229] Applied transformations.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:623] Partition strategy: 0
+INFO: [compiler_plugin.cc:846] Partitioned subgraph<0>, selected 104 ops, from a total of 113 ops. resulted in 10 
+partitions.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:739] Starting MediaTek Compilation for 10 subgraphs, soc_model=(null)
+INFO: [compiler_plugin.cc:747] Recording Neuron SDK version in bytecode: 8.2.10
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 11
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 12
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 13
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 14
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 15
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 16
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 17
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 32
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [common_op_legalization.h:62] Legalize Operation 4
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [common_op_legalization.cc:84] Legalize Op: 99
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [fully_connected_op_legalization.cc:51] Legalize Fully Connected
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [fully_connected_op_legalization.cc:51] Legalize Fully Connected
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [fully_connected_op_legalization.cc:51] Legalize Fully Connected
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [compiled_model.cc:2045] 1 compiler plugins were applied successfully: MediaTek compiler plugin (ver 0.1.0)
+INFO: [compiled_model.cc:2067] JIT compilation changed model, reserializing...
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litert_plugins/libLiteRtDispatch_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [dispatch_api.cc:133] Neuron SDK version: 8.2.10
+INFO: [dispatch_api.cc:368] Runtime compatibility check: Neuron SDK version 8.2.10
+INFO: [compiled_model.cc:1456] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize main
+VERBOSE: Replacing 10 out of 19 node(s) with delegate (DispatchDelegate) node, yielding 19 partitions for subgraph 0 
+(main).
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+INFO: [schema_resolver.h:107] Found graph: Partition_0
+INFO: [schema_resolver.h:107] Found graph: Partition_1
+INFO: [schema_resolver.h:107] Found graph: Partition_2
+INFO: [schema_resolver.h:107] Found graph: Partition_3
+INFO: [schema_resolver.h:107] Found graph: Partition_4
+INFO: [schema_resolver.h:107] Found graph: Partition_5
+INFO: [schema_resolver.h:107] Found graph: Partition_6
+INFO: [schema_resolver.h:107] Found graph: Partition_7
+INFO: [schema_resolver.h:107] Found graph: Partition_8
+INFO: [schema_resolver.h:107] Found graph: Partition_9
+INFO: [schema_resolver.h:112] There are 10 subgraphs in the bytecode
+INFO: [litert_dispatch_invocation_context.cc:281] Neuron SDK version check passed: bytecode 8.2.10, runtime 8.2.10
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 1, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:430] MediaTek GetInputRequirements called for index 2, 
+tensor_type.element_type=9 (Float32=1)
+WARNING: [litert_dispatch_invocation_context.cc:492] MediaTek GetOutputRequirements called for index 0, 
+tensor_type.element_type=9 (Float32=1)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [benchmark_litert_model.cc:414] 
+==== Delegate partition report (primary subgraph) ====
+Execution plan (19 entries):
+  [   0] node   19 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [   1] node    1 RELU_0_TO_1
+  [   2] node   20 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [   3] node    3 RELU_0_TO_1
+  [   4] node   21 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [   5] node    5 RELU_0_TO_1
+  [   6] node   22 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [   7] node    7 RELU_0_TO_1
+  [   8] node   23 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [   9] node    9 RELU_0_TO_1
+  [  10] node   24 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [  11] node   11 RELU_0_TO_1
+  [  12] node   25 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [  13] node   13 RELU_0_TO_1
+  [  14] node   26 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [  15] node   15 RELU_0_TO_1
+  [  16] node   27 DELEGATE(DispatchDelegate) replaces 1 node(s)
+  [  17] node   17 RELU_0_TO_1
+  [  18] node   28 DELEGATE(DispatchDelegate) replaces 1 node(s)
+Partitions: 10 delegate partition(s) covering 10 node(s); 9 fallback node(s) in 9 island(s)
+  island 0: plan[1..1] 1 node(s): RELU_0_TO_1 x1
+  island 1: plan[3..3] 1 node(s): RELU_0_TO_1 x1
+  island 2: plan[5..5] 1 node(s): RELU_0_TO_1 x1
+  island 3: plan[7..7] 1 node(s): RELU_0_TO_1 x1
+  island 4: plan[9..9] 1 node(s): RELU_0_TO_1 x1
+  island 5: plan[11..11] 1 node(s): RELU_0_TO_1 x1
+  island 6: plan[13..13] 1 node(s): RELU_0_TO_1 x1
+  island 7: plan[15..15] 1 node(s): RELU_0_TO_1 x1
+  island 8: plan[17..17] 1 node(s): RELU_0_TO_1 x1
+Boundary traffic (CPU <-> delegate):
+  partition 0: plan[0] DispatchDelegate (1 node(s)) in=150528 B out=16 B to_delegate=50176 B
+  partition 1: plan[2] DispatchDelegate (1 node(s)) in=16 B out=96 B to_delegate=18816 B
+  partition 2: plan[4] DispatchDelegate (1 node(s)) in=96 B out=240 B to_delegate=54880 B
+  partition 3: plan[6] DispatchDelegate (1 node(s)) in=240 B out=240 B to_delegate=54880 B
+  partition 4: plan[8] DispatchDelegate (1 node(s)) in=240 B out=120 B to_delegate=23520 B
+  partition 5: plan[10] DispatchDelegate (1 node(s)) in=120 B out=144 B to_delegate=37632 B
+  partition 6: plan[12] DispatchDelegate (1 node(s)) in=144 B out=288 B to_delegate=14112 B
+  partition 7: plan[14] DispatchDelegate (1 node(s)) in=288 B out=576 B to_delegate=32928 B
+  partition 8: plan[16] DispatchDelegate (1 node(s)) in=576 B out=576 B to_delegate=32928 B
+  partition 9: plan[18] DispatchDelegate (1 node(s)) in=576 B out=6 B
+  total: in=152824 B out=2302 B all=155126 B (delegate->delegate: 319872 B)
+PARTITION_REPORT partitions=10 delegated_nodes=10 fallback_nodes=9 boundary_bytes=155126 inter_partition_bytes=319872 
+dynamic_boundary_tensors=0
+INFO: The input model file size (MB): 1.84318
+INFO: Initialized session in 1838.75ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=126200 curr=20392 min=15301 max=126200 avg=40221 std=43028 p5=15301 median=20118 p95=126200
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=19122 curr=18917 min=14488 max=19122 avg=16845.2 std=1852 p5=14488 median=16117 p95=19122
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 1838.75 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       126.20 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         40.22 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      16.85 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      14.49 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      19.12 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      1.85
+INFO: [benchmark_litert_model.h:115] Throughput:           8.52 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       36.81 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    36.81 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000704c63a260, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000704c63a200, name=NpuAccelerator
+
+
+===== convnext_tiny cpu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:13 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000734bc3a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/convnext_tiny.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 329 out of 416 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 129 partitions for 
+subgraph 0 (main).
+INFO: The input model file size (MB): 29.0313
+INFO: Initialized session in 98.506ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+INFO: count=5 first=3311 curr=79 min=79 max=3311 avg=766.6 std=1273 p5=79 median=119 p95=3311
+
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000734bc3a1a0, name=CpuAccelerator
+
+
+===== convnext_tiny npu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:13 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000747723a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/convnext_tiny.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:1159] Applying plugin with SDK version: np8.2.10
+INFO: [compiler_plugin.cc:913] SoC model name is not specified
+INFO: [compiler_plugin.cc:1222] Registered 10 transformations.
+INFO: [compiler_plugin.cc:1229] Applied transformations.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:623] Partition strategy: 0
+INFO: [compiler_plugin.cc:846] Partitioned subgraph<0>, selected 398 ops, from a total of 416 ops. resulted in 19 
+partitions.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:739] Starting MediaTek Compilation for 19 subgraphs, soc_model=(null)
+INFO: [compiler_plugin.cc:747] Recording Neuron SDK version in bytecode: 8.2.10
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 11
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 12
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 13
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 14
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 15
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 16
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 17
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 18
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 19
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 20
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 21
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 22
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 23
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 24
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [compile_model.cc:199] NeuronCompilation_finish failed with error 6
+INFO: [compiler_plugin.cc:763] Failed to finish compilation
+INFO: [compiled_model.cc:2045] 0 compiler plugins were applied successfully: 
+ERROR: [compiled_model.cc:2048] Plugin errs: MediaTek compiler plugin (ver 0.1.0) ERROR: 
+[third_party/odml/litert/litert/compiler/plugin/compiler_plugin.cc:603]
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000747723a200, name=NpuAccelerator
+
+
+===== convnext_tiny npu-partial =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:13 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000757043a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000757043a260, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/convnext_tiny.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:1159] Applying plugin with SDK version: np8.2.10
+INFO: [compiler_plugin.cc:913] SoC model name is not specified
+INFO: [compiler_plugin.cc:1222] Registered 10 transformations.
+INFO: [compiler_plugin.cc:1229] Applied transformations.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:623] Partition strategy: 0
+INFO: [compiler_plugin.cc:846] Partitioned subgraph<0>, selected 398 ops, from a total of 416 ops. resulted in 19 
+partitions.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:739] Starting MediaTek Compilation for 19 subgraphs, soc_model=(null)
+INFO: [compiler_plugin.cc:747] Recording Neuron SDK version in bytecode: 8.2.10
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 11
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 12
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 13
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 14
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 15
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 16
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 17
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 18
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 19
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 20
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 21
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 22
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 23
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 24
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [compile_model.cc:199] NeuronCompilation_finish failed with error 6
+INFO: [compiler_plugin.cc:763] Failed to finish compilation
+INFO: [compiled_model.cc:2045] 0 compiler plugins were applied successfully: 
+ERROR: [compiled_model.cc:2048] Plugin errs: MediaTek compiler plugin (ver 0.1.0) ERROR: 
+[third_party/odml/litert/litert/compiler/plugin/compiler_plugin.cc:603]
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 329 out of 416 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 129 partitions for 
+subgraph 0 (main).
+INFO: [benchmark_litert_model.cc:414] 
+==== Delegate partition report (primary subgraph) ====
+Execution plan (152 entries):
+  [   0] node  416 DELEGATE(TfLiteXNNPackDelegate) replaces 2 node(s)
+  [   1] node    2 SQUARED_DIFFERENCE
+  [   2] node  417 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [   3] node    4 ADD
+  [   4] node    5 RSQRT
+  [   5] node  418 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [   6] node   13 SQUARED_DIFFERENCE
+  [   7] node  419 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [   8] node   15 ADD
+  [   9] node   16 RSQRT
+  [  10] node  420 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  11] node   25 CUSTOM FlexErf
+  [  12] node  421 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  13] node   33 SQUARED_DIFFERENCE
+  [  14] node  422 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  15] node   35 ADD
+  [  16] node   36 RSQRT
+  [  17] node  423 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  18] node   45 CUSTOM FlexErf
+  [  19] node  424 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  20] node   53 SQUARED_DIFFERENCE
+  [  21] node  425 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  22] node   55 ADD
+  [  23] node   56 RSQRT
+  [  24] node  426 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  25] node   65 CUSTOM FlexErf
+  [  26] node  427 DELEGATE(TfLiteXNNPackDelegate) replaces 6 node(s)
+  [  27] node   72 SQUARED_DIFFERENCE
+  [  28] node  428 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  29] node   74 ADD
+  [  30] node   75 RSQRT
+  [  31] node  429 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  32] node   84 SQUARED_DIFFERENCE
+  [  33] node  430 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  34] node   86 ADD
+  [  35] node   87 RSQRT
+  [  36] node  431 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  37] node   96 CUSTOM FlexErf
+  [  38] node  432 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  39] node  104 SQUARED_DIFFERENCE
+  [  40] node  433 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  41] node  106 ADD
+  [  42] node  107 RSQRT
+  [  43] node  434 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  44] node  116 CUSTOM FlexErf
+  [  45] node  435 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  46] node  124 SQUARED_DIFFERENCE
+  [  47] node  436 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  48] node  126 ADD
+  [  49] node  127 RSQRT
+  [  50] node  437 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  51] node  136 CUSTOM FlexErf
+  [  52] node  438 DELEGATE(TfLiteXNNPackDelegate) replaces 6 node(s)
+  [  53] node  143 SQUARED_DIFFERENCE
+  [  54] node  439 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  55] node  145 ADD
+  [  56] node  146 RSQRT
+  [  57] node  440 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  58] node  155 SQUARED_DIFFERENCE
+  [  59] node  441 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  60] node  157 ADD
+  [  61] node  158 RSQRT
+  [  62] node  442 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  63] node  167 CUSTOM FlexErf
+  [  64] node  443 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  65] node  175 SQUARED_DIFFERENCE
+  [  66] node  444 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  67] node  177 ADD
+  [  68] node  178 RSQRT
+  [  69] node  445 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  70] node  187 CUSTOM FlexErf
+  [  71] node  446 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  72] node  195 SQUARED_DIFFERENCE
+  [  73] node  447 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  74] node  197 ADD
+  [  75] node  198 RSQRT
+  [  76] node  448 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  77] node  207 CUSTOM FlexErf
+  [  78] node  449 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  79] node  215 SQUARED_DIFFERENCE
+  [  80] node  450 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  81] node  217 ADD
+  [  82] node  218 RSQRT
+  [  83] node  451 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  84] node  227 CUSTOM FlexErf
+  [  85] node  452 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  86] node  235 SQUARED_DIFFERENCE
+  [  87] node  453 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  88] node  237 ADD
+  [  89] node  238 RSQRT
+  [  90] node  454 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  91] node  247 CUSTOM FlexErf
+  [  92] node  455 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [  93] node  255 SQUARED_DIFFERENCE
+  [  94] node  456 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  95] node  257 ADD
+  [  96] node  258 RSQRT
+  [  97] node  457 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  98] node  267 CUSTOM FlexErf
+  [  99] node  458 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [ 100] node  275 SQUARED_DIFFERENCE
+  [ 101] node  459 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 102] node  277 ADD
+  [ 103] node  278 RSQRT
+  [ 104] node  460 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 105] node  287 CUSTOM FlexErf
+  [ 106] node  461 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [ 107] node  295 SQUARED_DIFFERENCE
+  [ 108] node  462 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 109] node  297 ADD
+  [ 110] node  298 RSQRT
+  [ 111] node  463 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 112] node  307 CUSTOM FlexErf
+  [ 113] node  464 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [ 114] node  315 SQUARED_DIFFERENCE
+  [ 115] node  465 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 116] node  317 ADD
+  [ 117] node  318 RSQRT
+  [ 118] node  466 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 119] node  327 CUSTOM FlexErf
+  [ 120] node  467 DELEGATE(TfLiteXNNPackDelegate) replaces 6 node(s)
+  [ 121] node  334 SQUARED_DIFFERENCE
+  [ 122] node  468 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 123] node  336 ADD
+  [ 124] node  337 RSQRT
+  [ 125] node  469 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 126] node  346 SQUARED_DIFFERENCE
+  [ 127] node  470 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 128] node  348 ADD
+  [ 129] node  349 RSQRT
+  [ 130] node  471 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 131] node  358 CUSTOM FlexErf
+  [ 132] node  472 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [ 133] node  366 SQUARED_DIFFERENCE
+  [ 134] node  473 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 135] node  368 ADD
+  [ 136] node  369 RSQRT
+  [ 137] node  474 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 138] node  378 CUSTOM FlexErf
+  [ 139] node  475 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [ 140] node  386 SQUARED_DIFFERENCE
+  [ 141] node  476 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 142] node  388 ADD
+  [ 143] node  389 RSQRT
+  [ 144] node  477 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 145] node  398 CUSTOM FlexErf
+  [ 146] node  478 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [ 147] node  406 SQUARED_DIFFERENCE
+  [ 148] node  479 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 149] node  408 ADD
+  [ 150] node  409 RSQRT
+  [ 151] node  480 DELEGATE(TfLiteXNNPackDelegate) replaces 6 node(s)
+Partitions: 65 delegate partition(s) covering 329 node(s); 87 fallback node(s) in 64 island(s)
+  island 0: plan[1..1] 1 node(s): SQUARED_DIFFERENCE x1
+  island 1: plan[3..4] 2 node(s): ADD x1, RSQRT x1
+  island 2: plan[6..6] 1 node(s): SQUARED_DIFFERENCE x1
+  island 3: plan[8..9] 2 node(s): ADD x1, RSQRT x1
+  island 4: plan[11..11] 1 node(s): CUSTOM FlexErf x1
+  island 5: plan[13..13] 1 node(s): SQUARED_DIFFERENCE x1
+  island 6: plan[15..16] 2 node(s): ADD x1, RSQRT x1
+  island 7: plan[18..18] 1 node(s): CUSTOM FlexErf x1
+  island 8: plan[20..20] 1 node(s): SQUARED_DIFFERENCE x1
+  island 9: plan[22..23] 2 node(s): ADD x1, RSQRT x1
+  island 10: plan[25..25] 1 node(s): CUSTOM FlexErf x1
+  island 11: plan[27..27] 1 node(s): SQUARED_DIFFERENCE x1
+  island 12: plan[29..30] 2 node(s): ADD x1, RSQRT x1
+  island 13: plan[32..32] 1 node(s): SQUARED_DIFFERENCE x1
+  island 14: plan[34..35] 2 node(s): ADD x1, RSQRT x1
+  island 15: plan[37..37] 1 node(s): CUSTOM FlexErf x1
+  island 16: plan[39..39] 1 node(s): SQUARED_DIFFERENCE x1
+  island 17: plan[41..42] 2 node(s): ADD x1, RSQRT x1
+  island 18: plan[44..44] 1 node(s): CUSTOM FlexErf x1
+  island 19: plan[46..46] 1 node(s): SQUARED_DIFFERENCE x1
+  island 20: plan[48..49] 2 node(s): ADD x1, RSQRT x1
+  island 21: plan[51..51] 1 node(s): CUSTOM FlexErf x1
+  island 22: plan[53..53] 1 node(s): SQUARED_DIFFERENCE x1
+  island 23: plan[55..56] 2 node(s): ADD x1, RSQRT x1
+  island 24: plan[58..58] 1 node(s): SQUARED_DIFFERENCE x1
+  island 25: plan[60..61] 2 node(s): ADD x1, RSQRT x1
+  island 26: plan[63..63] 1 node(s): CUSTOM FlexErf x1
+  island 27: plan[65..65] 1 node(s): SQUARED_DIFFERENCE x1
+  island 28: plan[67..68] 2 node(s): ADD x1, RSQRT x1
+  island 29: plan[70..70] 1 node(s): CUSTOM FlexErf x1
+  island 30: plan[72..72] 1 node(s): SQUARED_DIFFERENCE x1
+  island 31: plan[74..75] 2 node(s): ADD x1, RSQRT x1
+  island 32: plan[77..77] 1 node(s): CUSTOM FlexErf x1
+  island 33: plan[79..79] 1 node(s): SQUARED_DIFFERENCE x1
+  island 34: plan[81..82] 2 node(s): ADD x1, RSQRT x1
+  island 35: plan[84..84] 1 node(s): CUSTOM FlexErf x1
+  island 36: plan[86..86] 1 node(s): SQUARED_DIFFERENCE x1
+  island 37: plan[88..89] 2 node(s): ADD x1, RSQRT x1
+  island 38: plan[91..91] 1 node(s): CUSTOM FlexErf x1
+  island 39: plan[93..93] 1 node(s): SQUARED_DIFFERENCE x1
+  island 40: plan[95..96] 2 node(s): ADD x1, RSQRT x1
+  island 41: plan[98..98] 1 node(s): CUSTOM FlexErf x1
+  island 42: plan[100..100] 1 node(s): SQUARED_DIFFERENCE x1
+  island 43: plan[102..103] 2 node(s): ADD x1, RSQRT x1
+  island 44: plan[105..105] 1 node(s): CUSTOM FlexErf x1
+  island 45: plan[107..107] 1 node(s): SQUARED_DIFFERENCE x1
+  island 46: plan[109..110] 2 node(s): ADD x1, RSQRT x1
+  island 47: plan[112..112] 1 node(s): CUSTOM FlexErf x1
+  island 48: plan[114..114] 1 node(s): SQUARED_DIFFERENCE x1
+  island 49: plan[116..117] 2 node(s): ADD x1, RSQRT x1
+  island 50: plan[119..119] 1 node(s): CUSTOM FlexErf x1
+  island 51: plan[121..121] 1 node(s): SQUARED_DIFFERENCE x1
+  island 52: plan[123..124] 2 node(s): ADD x1, RSQRT x1
+  island 53: plan[126..126] 1 node(s): SQUARED_DIFFERENCE x1
+  island 54: plan[128..129] 2 node(s): ADD x1, RSQRT x1
+  island 55: plan[131..131] 1 node(s): CUSTOM FlexErf x1
+  island 56: plan[133..133] 1 node(s): SQUARED_DIFFERENCE x1
+  island 57: plan[135..136] 2 node(s): ADD x1, RSQRT x1
+  island 58: plan[138..138] 1 node(s): CUSTOM FlexErf x1
+  island 59: plan[140..140] 1 node(s): SQUARED_DIFFERENCE x1
+  island 60: plan[142..143] 2 node(s): ADD x1, RSQRT x1
+  island 61: plan[145..145] 1 node(s): CUSTOM FlexErf x1
+  island 62: plan[147..147] 1 node(s): SQUARED_DIFFERENCE x1
+  island 63: plan[149..150] 2 node(s): ADD x1, RSQRT x1
+Boundary traffic (CPU <-> delegate):
+  partition 0: plan[0] TfLiteXNNPackDelegate (2 node(s)) in=150528 B out=304192 B to_delegate=304192 B
+  partition 1: plan[2] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 2: plan[5] TfLiteXNNPackDelegate (7 node(s)) in=3136 B out=304192 B to_delegate=605248 B
+  partition 3: plan[7] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 4: plan[10] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=4816896 B to_delegate=1204224 B
+  partition 5: plan[12] TfLiteXNNPackDelegate (7 node(s)) in=4816896 B out=304192 B to_delegate=605248 B
+  partition 6: plan[14] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 7: plan[17] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=4816896 B to_delegate=1204224 B
+  partition 8: plan[19] TfLiteXNNPackDelegate (7 node(s)) in=4816896 B out=304192 B to_delegate=605248 B
+  partition 9: plan[21] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 10: plan[24] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=4816896 B to_delegate=1204224 B
+  partition 11: plan[26] TfLiteXNNPackDelegate (6 node(s)) in=4816896 B out=304192 B to_delegate=304192 B
+INFO: The input model file size (MB): 29.0313
+INFO: Initialized session in 292.89ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+  partition 12: plan[28] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 13: plan[31] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=151312 B to_delegate=301840 B
+  partition 14: plan[33] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 15: plan[36] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=2408448 B to_delegate=602112 B
+  partition 16: plan[38] TfLiteXNNPackDelegate (7 node(s)) in=2408448 B out=151312 B to_delegate=301840 B
+  partition 17: plan[40] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 18: plan[43] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=2408448 B to_delegate=602112 B
+  partition 19: plan[45] TfLiteXNNPackDelegate (7 node(s)) in=2408448 B out=151312 B to_delegate=301840 B
+  partition 20: plan[47] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 21: plan[50] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=2408448 B to_delegate=602112 B
+  partition 22: plan[52] TfLiteXNNPackDelegate (6 node(s)) in=2408448 B out=151312 B to_delegate=151312 B
+  partition 23: plan[54] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 24: plan[57] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=75460 B to_delegate=150724 B
+  partition 25: plan[59] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 26: plan[62] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 27: plan[64] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 28: plan[66] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 29: plan[69] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 30: plan[71] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 31: plan[73] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 32: plan[76] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 33: plan[78] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 34: plan[80] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 35: plan[83] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 36: plan[85] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 37: plan[87] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 38: plan[90] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 39: plan[92] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 40: plan[94] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 41: plan[97] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 42: plan[99] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 43: plan[101] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 44: plan[104] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 45: plan[106] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 46: plan[108] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 47: plan[111] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 48: plan[113] TfLiteXNNPackDelegate (7 node(s)) in=1204224 B out=75460 B to_delegate=150724 B
+  partition 49: plan[115] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 50: plan[118] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=1204224 B to_delegate=301056 B
+  partition 51: plan[120] TfLiteXNNPackDelegate (6 node(s)) in=1204224 B out=75460 B to_delegate=75460 B
+  partition 52: plan[122] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 53: plan[125] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=37681 B to_delegate=75313 B
+  partition 54: plan[127] TfLiteXNNPackDelegate (1 node(s)) in=37632 B out=49 B
+  partition 55: plan[130] TfLiteXNNPackDelegate (8 node(s)) in=49 B out=602112 B to_delegate=150528 B
+  partition 56: plan[132] TfLiteXNNPackDelegate (7 node(s)) in=602112 B out=37681 B to_delegate=75313 B
+  partition 57: plan[134] TfLiteXNNPackDelegate (1 node(s)) in=37632 B out=49 B
+  partition 58: plan[137] TfLiteXNNPackDelegate (8 node(s)) in=49 B out=602112 B to_delegate=150528 B
+  partition 59: plan[139] TfLiteXNNPackDelegate (7 node(s)) in=602112 B out=37681 B to_delegate=75313 B
+  partition 60: plan[141] TfLiteXNNPackDelegate (1 node(s)) in=37632 B out=49 B
+  partition 61: plan[144] TfLiteXNNPackDelegate (8 node(s)) in=49 B out=602112 B to_delegate=150528 B
+  partition 62: plan[146] TfLiteXNNPackDelegate (7 node(s)) in=602112 B out=769 B to_delegate=769 B
+  partition 63: plan[148] TfLiteXNNPackDelegate (1 node(s)) in=768 B out=1 B
+  partition 64: plan[151] TfLiteXNNPackDelegate (6 node(s)) in=1 B out=6 B
+  total: in=37465532 B out=37335934 B all=74801466 B (delegate->delegate: 13719740 B)
+PARTITION_REPORT partitions=65 delegated_nodes=329 fallback_nodes=87 boundary_bytes=74801466 
+inter_partition_bytes=13719740 dynamic_boundary_tensors=0
+INFO: count=5 first=4053 curr=89 min=74 max=4053 avg=905.2 std=1574 p5=74 median=140 p95=4053
+
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you 
+apply/link the Flex delegate before inference. For the Android, it can be resolved by adding 
+"org.tensorflow:tensorflow-lite-select-tf-ops" dependency. See instructions: 
+https://www.tensorflow.org/lite/guide/ops_select
+ERROR: Node number 25 (FlexErf) failed to prepare.
+ERROR: [litert_compiled_model.cc:165] Failed to allocate tensors
+ERROR: [benchmark_litert_model.h:352] Run failed: Failed to invoke the compiled model
++ Failed to allocate tensors
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000757043a260, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000757043a200, name=NpuAccelerator
+
+
+===== convnext_tiny cpu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [environment.cc:36] Creating LiteRT environment with options
+At line:13 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [environm...nt with options:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000074c3c3a1a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/convnext_tiny.tflite
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 743 out of 866 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 165 partitions for 
+subgraph 0 (main).
+INFO: The input model file size (MB): 29.108
+INFO: Initialized session in 126.858ms.
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=292708 curr=270545 min=270545 max=311221 avg=295103 std=13951 p5=270545 median=295730 p95=311221
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=267957 curr=260281 min=260281 max=267957 avg=263499 std=2899 p5=260281 median=261913 p95=267957
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 126.86 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       292.71 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         295.10 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      263.50 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      260.28 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      267.96 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      2.90
+INFO: [benchmark_litert_model.h:115] Throughput:           0.54 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    104.68 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000074c3c3a1a0, name=CpuAccelerator
+
+
+===== convnext_tiny npu =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:13 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb40000711303a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/convnext_tiny.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:1159] Applying plugin with SDK version: np8.2.10
+INFO: [compiler_plugin.cc:913] SoC model name is not specified
+INFO: [compiler_plugin.cc:1222] Registered 10 transformations.
+INFO: [compiler_plugin.cc:1229] Applied transformations.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:623] Partition strategy: 0
+INFO: [compiler_plugin.cc:846] Partitioned subgraph<0>, selected 830 ops, from a total of 866 ops. resulted in 37 
+partitions.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:739] Starting MediaTek Compilation for 37 subgraphs, soc_model=(null)
+INFO: [compiler_plugin.cc:747] Recording Neuron SDK version in bytecode: 8.2.10
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 11
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 12
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 13
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 14
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 15
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 16
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 17
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 18
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 19
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 20
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 21
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 22
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 23
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 24
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [create_model.cc:100] Legalizing op index: 25
+INFO: [common_op_legalization.cc:84] Legalize Op: 38
+INFO: [create_model.cc:100] Legalizing op index: 26
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [create_model.cc:100] Legalizing op index: 27
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 28
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 29
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [create_model.cc:100] Legalizing op index: 30
+INFO: [common_op_legalization.h:62] Legalize Operation 42
+INFO: [create_model.cc:100] Legalizing op index: 31
+INFO: [common_op_legalization.cc:84] Legalize Op: 72
+INFO: [create_model.cc:100] Legalizing op index: 32
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 33
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 34
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 35
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 36
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 37
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 38
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 39
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 40
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [compile_model.cc:199] NeuronCompilation_finish failed with error 6
+INFO: [compiler_plugin.cc:763] Failed to finish compilation
+INFO: [compiled_model.cc:2045] 0 compiler plugins were applied successfully: 
+ERROR: [compiled_model.cc:2048] Plugin errs: MediaTek compiler plugin (ver 0.1.0) ERROR: 
+[third_party/odml/litert/litert/compiler/plugin/compiler_plugin.cc:603]
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+ERROR: Benchmarking failed.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb40000711303a200, name=NpuAccelerator
+
+
+===== convnext_tiny npu-partial =====
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [5]
+INFO: Min runs duration (seconds): [0]
+INFO: Min warmup runs: [5]
+INFO: Min warmup runs duration (seconds): [0]
+adb.exe : INFO: [benchmark_litert_model.cc:303] dispatch_library_path: /data/local/tmp/litert_plugins
+At line:13 char:13
++   $output = & $adb -s $serial shell $remote 2>&1 | Out-String
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: [benchmar.../litert_plugins:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: [benchmark_litert_model.cc:307] compiler_plugin_library_path: /data/local/tmp/litert_plugins
+INFO: [benchmark_litert_model.cc:310] compiler_cache_path: /data/local/tmp/litert_cache
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000073f4e3a200, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000073f4e3a260, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [benchmark_litert_model.cc:337] Loading model from: /data/local/tmp/convnext_tiny.tflite
+INFO: [compiled_model.cc:1071] NPU JIT compilation caching enabled with cache dir: /data/local/tmp/litert_cache
+INFO: [compiler_plugin.cc:352] Attempting to load plugin at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:295] Loading plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+WARNING: linker: Warning: "/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so" unused DT entry: 
+DT_RPATH (type 0xf arg 0x44c) (ignoring)
+INFO: [compiler_plugin.cc:305] Loaded plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:309] Resolved plugin api at: 
+/data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [compiler_plugin.cc:321] Initialize plugin at: /data/local/tmp/litert_plugins/libLiteRtCompilerPlugin_MediaTek.so
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:1159] Applying plugin with SDK version: np8.2.10
+INFO: [compiler_plugin.cc:913] SoC model name is not specified
+INFO: [compiler_plugin.cc:1222] Registered 10 transformations.
+INFO: [compiler_plugin.cc:1229] Applied transformations.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:623] Partition strategy: 0
+INFO: [compiler_plugin.cc:846] Partitioned subgraph<0>, selected 830 ops, from a total of 866 ops. resulted in 37 
+partitions.
+INFO: [neuron_adapter_api.cc:359] libneuron_sys_util.mtk.so not found
+INFO: [neuron_adapter_api.cc:195] Loading MediaTek NeuronAdapter .so from: libneuronusdk_adapter.mtk.so
+INFO: [neuron_adapter_api.cc:206] Loaded NeuronAdapter shared library.
+WARNING: [neuron_adapter_api.cc:234] Failed to load symbol NeuronExecution_setConfig: (null)
+WARNING: [neuron_adapter_api.cc:258] Failed to load symbol NeuronModel_restoreFromCompiledNetworkV3: (null)
+INFO: [neuron_adapter_api.cc:276] NeuronAdapter symbols loaded
+INFO: [neuron_adapter_api.cc:333] Neuron api version: 8.2.10
+INFO: [compiler_plugin.cc:739] Starting MediaTek Compilation for 37 subgraphs, soc_model=(null)
+INFO: [compiler_plugin.cc:747] Recording Neuron SDK version in bytecode: 8.2.10
+INFO: [create_model.cc:100] Legalizing op index: 0
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 1
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 2
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 3
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 4
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 5
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 6
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 7
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 8
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 9
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 10
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 11
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 12
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 13
+INFO: [squared_difference_op_legalization.cc:33] Legalize Squared Difference
+INFO: [create_model.cc:100] Legalizing op index: 14
+INFO: [mean_op_legalization.cc:32] Legalize Mean
+INFO: [mean_op_legalization.cc:49] keepdims: 1
+INFO: [create_model.cc:100] Legalizing op index: 15
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 16
+INFO: [rsqrt_op_legalization.cc:32] Legalize Rsqrt
+INFO: [create_model.cc:100] Legalizing op index: 17
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 18
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 19
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 20
+INFO: [sub_op_legalization.cc:32] Legalize Sub
+INFO: [create_model.cc:100] Legalizing op index: 21
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 22
+INFO: [common_op_legalization.h:62] Legalize Operation 3
+INFO: [create_model.cc:100] Legalizing op index: 23
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 24
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [create_model.cc:100] Legalizing op index: 25
+INFO: [common_op_legalization.cc:84] Legalize Op: 38
+INFO: [create_model.cc:100] Legalizing op index: 26
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [create_model.cc:100] Legalizing op index: 27
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 28
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 29
+INFO: [common_op_legalization.cc:84] Legalize Op: 6
+INFO: [create_model.cc:100] Legalizing op index: 30
+INFO: [common_op_legalization.h:62] Legalize Operation 42
+INFO: [create_model.cc:100] Legalizing op index: 31
+INFO: [common_op_legalization.cc:84] Legalize Op: 72
+INFO: [create_model.cc:100] Legalizing op index: 32
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 33
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 34
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 35
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 36
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 37
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 38
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [create_model.cc:100] Legalizing op index: 39
+INFO: [add_op_legalization.cc:32] Legalize Add
+INFO: [create_model.cc:100] Legalizing op index: 40
+INFO: [mul_op_legalization.cc:32] Legalize Mul
+INFO: [compile_model.cc:136] NeuronCompilation_setPreference being set with value: 3
+INFO: [compile_model.cc:199] NeuronCompilation_finish failed with error 6
+INFO: [compiler_plugin.cc:763] Failed to finish compilation
+INFO: [compiled_model.cc:2045] 0 compiler plugins were applied successfully: 
+ERROR: [compiled_model.cc:2048] Plugin errs: MediaTek compiler plugin (ver 0.1.0) ERROR: 
+[third_party/odml/litert/litert/compiler/plugin/compiler_plugin.cc:603]
+INFO: [compiled_model.cc:1180] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 743 out of 866 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 165 partitions for 
+subgraph 0 (main).
+INFO: The input model file size (MB): 29.108
+INFO: Initialized session in 276.13ms.
+INFO: [benchmark_litert_model.cc:414] 
+==== Delegate partition report (primary subgraph) ====
+Execution plan (206 entries):
+  [   0] node  866 DELEGATE(TfLiteXNNPackDelegate) replaces 2 node(s)
+  [   1] node    2 SQUARED_DIFFERENCE
+  [   2] node  867 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [   3] node    4 ADD
+  [   4] node    5 RSQRT
+  [   5] node  868 DELEGATE(TfLiteXNNPackDelegate) replaces 7 node(s)
+  [   6] node   13 SQUARED_DIFFERENCE
+  [   7] node  869 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [   8] node   15 ADD
+  [   9] node   16 RSQRT
+  [  10] node  870 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  11] node   25 ABS
+  [  12] node   47 ADD
+  [  13] node  871 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  14] node   44 EXP
+  [  15] node  872 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [  16] node   58 SQUARED_DIFFERENCE
+  [  17] node  873 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  18] node   60 ADD
+  [  19] node   61 RSQRT
+  [  20] node  874 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  21] node   70 ABS
+  [  22] node   92 ADD
+  [  23] node  875 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  24] node   89 EXP
+  [  25] node  876 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [  26] node  103 SQUARED_DIFFERENCE
+  [  27] node  877 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  28] node  105 ADD
+  [  29] node  106 RSQRT
+  [  30] node  878 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  31] node  115 ABS
+  [  32] node  137 ADD
+  [  33] node  879 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  34] node  134 EXP
+  [  35] node  880 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  36] node  147 SQUARED_DIFFERENCE
+  [  37] node  881 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  38] node  149 ADD
+  [  39] node  150 RSQRT
+  [  40] node  882 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  41] node  159 SQUARED_DIFFERENCE
+  [  42] node  883 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  43] node  161 ADD
+  [  44] node  162 RSQRT
+  [  45] node  884 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  46] node  171 ABS
+  [  47] node  193 ADD
+  [  48] node  885 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  49] node  190 EXP
+  [  50] node  886 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [  51] node  204 SQUARED_DIFFERENCE
+  [  52] node  887 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  53] node  206 ADD
+  [  54] node  207 RSQRT
+  [  55] node  888 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  56] node  216 ABS
+  [  57] node  238 ADD
+  [  58] node  889 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  59] node  235 EXP
+  [  60] node  890 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [  61] node  249 SQUARED_DIFFERENCE
+  [  62] node  891 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  63] node  251 ADD
+  [  64] node  252 RSQRT
+  [  65] node  892 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  66] node  261 ABS
+  [  67] node  283 ADD
+  [  68] node  893 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  69] node  280 EXP
+  [  70] node  894 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  71] node  293 SQUARED_DIFFERENCE
+  [  72] node  895 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  73] node  295 ADD
+  [  74] node  296 RSQRT
+  [  75] node  896 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  76] node  305 SQUARED_DIFFERENCE
+  [  77] node  897 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  78] node  307 ADD
+  [  79] node  308 RSQRT
+  [  80] node  898 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  81] node  317 ABS
+  [  82] node  339 ADD
+  [  83] node  899 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  84] node  336 EXP
+  [  85] node  900 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [  86] node  350 SQUARED_DIFFERENCE
+  [  87] node  901 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  88] node  352 ADD
+  [  89] node  353 RSQRT
+  [  90] node  902 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [  91] node  362 ABS
+  [  92] node  384 ADD
+  [  93] node  903 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [  94] node  381 EXP
+  [  95] node  904 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [  96] node  395 SQUARED_DIFFERENCE
+  [  97] node  905 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [  98] node  397 ADD
+  [  99] node  398 RSQRT
+  [ 100] node  906 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 101] node  407 ABS
+  [ 102] node  429 ADD
+  [ 103] node  907 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 104] node  426 EXP
+  [ 105] node  908 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 106] node  440 SQUARED_DIFFERENCE
+  [ 107] node  909 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 108] node  442 ADD
+  [ 109] node  443 RSQRT
+  [ 110] node  910 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 111] node  452 ABS
+  [ 112] node  474 ADD
+  [ 113] node  911 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 114] node  471 EXP
+  [ 115] node  912 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 116] node  485 SQUARED_DIFFERENCE
+  [ 117] node  913 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 118] node  487 ADD
+  [ 119] node  488 RSQRT
+  [ 120] node  914 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 121] node  497 ABS
+  [ 122] node  519 ADD
+  [ 123] node  915 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 124] node  516 EXP
+  [ 125] node  916 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 126] node  530 SQUARED_DIFFERENCE
+  [ 127] node  917 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 128] node  532 ADD
+  [ 129] node  533 RSQRT
+  [ 130] node  918 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 131] node  542 ABS
+  [ 132] node  564 ADD
+  [ 133] node  919 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 134] node  561 EXP
+  [ 135] node  920 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 136] node  575 SQUARED_DIFFERENCE
+  [ 137] node  921 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 138] node  577 ADD
+  [ 139] node  578 RSQRT
+  [ 140] node  922 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 141] node  587 ABS
+  [ 142] node  609 ADD
+  [ 143] node  923 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 144] node  606 EXP
+  [ 145] node  924 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 146] node  620 SQUARED_DIFFERENCE
+  [ 147] node  925 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 148] node  622 ADD
+  [ 149] node  623 RSQRT
+  [ 150] node  926 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 151] node  632 ABS
+  [ 152] node  654 ADD
+  [ 153] node  927 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 154] node  651 EXP
+  [ 155] node  928 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 156] node  665 SQUARED_DIFFERENCE
+  [ 157] node  929 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 158] node  667 ADD
+  [ 159] node  668 RSQRT
+  [ 160] node  930 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 161] node  677 ABS
+  [ 162] node  699 ADD
+  [ 163] node  931 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 164] node  696 EXP
+  [ 165] node  932 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 166] node  709 SQUARED_DIFFERENCE
+  [ 167] node  933 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 168] node  711 ADD
+  [ 169] node  712 RSQRT
+  [ 170] node  934 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 171] node  721 SQUARED_DIFFERENCE
+  [ 172] node  935 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 173] node  723 ADD
+  [ 174] node  724 RSQRT
+  [ 175] node  936 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 176] node  733 ABS
+  [ 177] node  755 ADD
+  [ 178] node  937 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 179] node  752 EXP
+  [ 180] node  938 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 181] node  766 SQUARED_DIFFERENCE
+  [ 182] node  939 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 183] node  768 ADD
+  [ 184] node  769 RSQRT
+  [ 185] node  940 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 186] node  778 ABS
+  [ 187] node  800 ADD
+  [ 188] node  941 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 189] node  797 EXP
+  [ 190] node  942 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 191] node  811 SQUARED_DIFFERENCE
+  [ 192] node  943 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 193] node  813 ADD
+  [ 194] node  814 RSQRT
+  [ 195] node  944 DELEGATE(TfLiteXNNPackDelegate) replaces 8 node(s)
+  [ 196] node  823 ABS
+  [ 197] node  845 ADD
+  [ 198] node  945 DELEGATE(TfLiteXNNPackDelegate) replaces 21 node(s)
+  [ 199] node  842 EXP
+  [ 200] node  946 DELEGATE(TfLiteXNNPackDelegate) replaces 9 node(s)
+  [ 201] node  856 SQUARED_DIFFERENCE
+  [ 202] node  947 DELEGATE(TfLiteXNNPackDelegate) replaces 1 node(s)
+  [ 203] node  858 ADD
+  [ 204] node  859 RSQRT
+  [ 205] node  948 DELEGATE(TfLiteXNNPackDelegate) replaces 6 node(s)
+Partitions: 83 delegate partition(s) covering 743 node(s); 123 fallback node(s) in 82 island(s)
+  island 0: plan[1..1] 1 node(s): SQUARED_DIFFERENCE x1
+  island 1: plan[3..4] 2 node(s): ADD x1, RSQRT x1
+  island 2: plan[6..6] 1 node(s): SQUARED_DIFFERENCE x1
+  island 3: plan[8..9] 2 node(s): ADD x1, RSQRT x1
+  island 4: plan[11..12] 2 node(s): ABS x1, ADD x1
+  island 5: plan[14..14] 1 node(s): EXP x1
+  island 6: plan[16..16] 1 node(s): SQUARED_DIFFERENCE x1
+  island 7: plan[18..19] 2 node(s): ADD x1, RSQRT x1
+  island 8: plan[21..22] 2 node(s): ABS x1, ADD x1
+  island 9: plan[24..24] 1 node(s): EXP x1
+  island 10: plan[26..26] 1 node(s): SQUARED_DIFFERENCE x1
+  island 11: plan[28..29] 2 node(s): ADD x1, RSQRT x1
+  island 12: plan[31..32] 2 node(s): ABS x1, ADD x1
+  island 13: plan[34..34] 1 node(s): EXP x1
+  island 14: plan[36..36] 1 node(s): SQUARED_DIFFERENCE x1
+  island 15: plan[38..39] 2 node(s): ADD x1, RSQRT x1
+  island 16: plan[41..41] 1 node(s): SQUARED_DIFFERENCE x1
+  island 17: plan[43..44] 2 node(s): ADD x1, RSQRT x1
+  island 18: plan[46..47] 2 node(s): ABS x1, ADD x1
+  island 19: plan[49..49] 1 node(s): EXP x1
+  island 20: plan[51..51] 1 node(s): SQUARED_DIFFERENCE x1
+  island 21: plan[53..54] 2 node(s): ADD x1, RSQRT x1
+  island 22: plan[56..57] 2 node(s): ABS x1, ADD x1
+  island 23: plan[59..59] 1 node(s): EXP x1
+  island 24: plan[61..61] 1 node(s): SQUARED_DIFFERENCE x1
+  island 25: plan[63..64] 2 node(s): ADD x1, RSQRT x1
+  island 26: plan[66..67] 2 node(s): ABS x1, ADD x1
+  island 27: plan[69..69] 1 node(s): EXP x1
+  island 28: plan[71..71] 1 node(s): SQUARED_DIFFERENCE x1
+  island 29: plan[73..74] 2 node(s): ADD x1, RSQRT x1
+  island 30: plan[76..76] 1 node(s): SQUARED_DIFFERENCE x1
+  island 31: plan[78..79] 2 node(s): ADD x1, RSQRT x1
+  island 32: plan[81..82] 2 node(s): ABS x1, ADD x1
+  island 33: plan[84..84] 1 node(s): EXP x1
+  island 34: plan[86..86] 1 node(s): SQUARED_DIFFERENCE x1
+  island 35: plan[88..89] 2 node(s): ADD x1, RSQRT x1
+  island 36: plan[91..92] 2 node(s): ABS x1, ADD x1
+  island 37: plan[94..94] 1 node(s): EXP x1
+  island 38: plan[96..96] 1 node(s): SQUARED_DIFFERENCE x1
+  island 39: plan[98..99] 2 node(s): ADD x1, RSQRT x1
+  island 40: plan[101..102] 2 node(s): ABS x1, ADD x1
+  island 41: plan[104..104] 1 node(s): EXP x1
+  island 42: plan[106..106] 1 node(s): SQUARED_DIFFERENCE x1
+  island 43: plan[108..109] 2 node(s): ADD x1, RSQRT x1
+  island 44: plan[111..112] 2 node(s): ABS x1, ADD x1
+  island 45: plan[114..114] 1 node(s): EXP x1
+  island 46: plan[116..116] 1 node(s): SQUARED_DIFFERENCE x1
+  island 47: plan[118..119] 2 node(s): ADD x1, RSQRT x1
+  island 48: plan[121..122] 2 node(s): ABS x1, ADD x1
+  island 49: plan[124..124] 1 node(s): EXP x1
+  island 50: plan[126..126] 1 node(s): SQUARED_DIFFERENCE x1
+  island 51: plan[128..129] 2 node(s): ADD x1, RSQRT x1
+  island 52: plan[131..132] 2 node(s): ABS x1, ADD x1
+  island 53: plan[134..134] 1 node(s): EXP x1
+  island 54: plan[136..136] 1 node(s): SQUARED_DIFFERENCE x1
+  island 55: plan[138..139] 2 node(s): ADD x1, RSQRT x1
+  island 56: plan[141..142] 2 node(s): ABS x1, ADD x1
+  island 57: plan[144..144] 1 node(s): EXP x1
+  island 58: plan[146..146] 1 node(s): SQUARED_DIFFERENCE x1
+  island 59: plan[148..149] 2 node(s): ADD x1, RSQRT x1
+  island 60: plan[151..152] 2 node(s): ABS x1, ADD x1
+  island 61: plan[154..154] 1 node(s): EXP x1
+  island 62: plan[156..156] 1 node(s): SQUARED_DIFFERENCE x1
+  island 63: plan[158..159] 2 node(s): ADD x1, RSQRT x1
+  island 64: plan[161..162] 2 node(s): ABS x1, ADD x1
+  island 65: plan[164..164] 1 node(s): EXP x1
+  island 66: plan[166..166] 1 node(s): SQUARED_DIFFERENCE x1
+  island 67: plan[168..169] 2 node(s): ADD x1, RSQRT x1
+  island 68: plan[171..171] 1 node(s): SQUARED_DIFFERENCE x1
+  island 69: plan[173..174] 2 node(s): ADD x1, RSQRT x1
+  island 70: plan[176..177] 2 node(s): ABS x1, ADD x1
+  island 71: plan[179..179] 1 node(s): EXP x1
+  island 72: plan[181..181] 1 node(s): SQUARED_DIFFERENCE x1
+  island 73: plan[183..184] 2 node(s): ADD x1, RSQRT x1
+  island 74: plan[186..187] 2 node(s): ABS x1, ADD x1
+  island 75: plan[189..189] 1 node(s): EXP x1
+  island 76: plan[191..191] 1 node(s): SQUARED_DIFFERENCE x1
+  island 77: plan[193..194] 2 node(s): ADD x1, RSQRT x1
+  island 78: plan[196..197] 2 node(s): ABS x1, ADD x1
+  island 79: plan[199..199] 1 node(s): EXP x1
+  island 80: plan[201..201] 1 node(s): SQUARED_DIFFERENCE x1
+  island 81: plan[203..204] 2 node(s): ADD x1, RSQRT x1
+Boundary traffic (CPU <-> delegate):
+  partition 0: plan[0] TfLiteXNNPackDelegate (2 node(s)) in=150528 B out=304192 B to_delegate=304192 B
+  partition 1: plan[2] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 2: plan[5] TfLiteXNNPackDelegate (7 node(s)) in=3136 B out=304192 B to_delegate=605248 B
+  partition 3: plan[7] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 4: plan[10] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=1204224 B to_delegate=6021120 B
+  partition 5: plan[13] TfLiteXNNPackDelegate (21 node(s)) in=2408448 B out=1204224 B to_delegate=2408448 B
+  partition 6: plan[15] TfLiteXNNPackDelegate (9 node(s)) in=1204224 B out=304192 B to_delegate=605248 B
+  partition 7: plan[17] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 8: plan[20] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=1204224 B to_delegate=6021120 B
+  partition 9: plan[23] TfLiteXNNPackDelegate (21 node(s)) in=2408448 B out=1204224 B to_delegate=2408448 B
+  partition 10: plan[25] TfLiteXNNPackDelegate (9 node(s)) in=1204224 B out=304192 B to_delegate=605248 B
+  partition 11: plan[27] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 12: plan[30] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=1204224 B to_delegate=6021120 B
+  partition 13: plan[33] TfLiteXNNPackDelegate (21 node(s)) in=2408448 B out=1204224 B to_delegate=2408448 B
+  partition 14: plan[35] TfLiteXNNPackDelegate (8 node(s)) in=1204224 B out=304192 B to_delegate=304192 B
+  partition 15: plan[37] TfLiteXNNPackDelegate (1 node(s)) in=301056 B out=3136 B
+  partition 16: plan[40] TfLiteXNNPackDelegate (8 node(s)) in=3136 B out=151312 B to_delegate=301840 B
+  partition 17: plan[42] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 18: plan[45] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=602112 B to_delegate=3010560 B
+  partition 19: plan[48] TfLiteXNNPackDelegate (21 node(s)) in=1204224 B out=602112 B to_delegate=1204224 B
+  partition 20: plan[50] TfLiteXNNPackDelegate (9 node(s)) in=602112 B out=151312 B to_delegate=301840 B
+  partition 21: plan[52] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 22: plan[55] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=602112 B to_delegate=3010560 B
+  partition 23: plan[58] TfLiteXNNPackDelegate (21 node(s)) in=1204224 B out=602112 B to_delegate=1204224 B
+  partition 24: plan[60] TfLiteXNNPackDelegate (9 node(s)) in=602112 B out=151312 B to_delegate=301840 B
+  partition 25: plan[62] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 26: plan[65] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=602112 B to_delegate=3010560 B
+  partition 27: plan[68] TfLiteXNNPackDelegate (21 node(s)) in=1204224 B out=602112 B to_delegate=1204224 B
+  partition 28: plan[70] TfLiteXNNPackDelegate (8 node(s)) in=602112 B out=151312 B to_delegate=151312 B
+  partition 29: plan[72] TfLiteXNNPackDelegate (1 node(s)) in=150528 B out=784 B
+  partition 30: plan[75] TfLiteXNNPackDelegate (8 node(s)) in=784 B out=75460 B to_delegate=150724 B
+  partition 31: plan[77] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 32: plan[80] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 33: plan[83] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 34: plan[85] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 35: plan[87] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 36: plan[90] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 37: plan[93] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+  partition 38: plan[95] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 39: plan[97] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 40: plan[100] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 41: plan[103] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 42: plan[105] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 43: plan[107] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 44: plan[110] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 45: plan[113] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 46: plan[115] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 47: plan[117] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 48: plan[120] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 49: plan[123] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 50: plan[125] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 51: plan[127] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 52: plan[130] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 53: plan[133] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 54: plan[135] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 55: plan[137] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 56: plan[140] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 57: plan[143] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 58: plan[145] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 59: plan[147] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 60: plan[150] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 61: plan[153] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 62: plan[155] TfLiteXNNPackDelegate (9 node(s)) in=301056 B out=75460 B to_delegate=150724 B
+  partition 63: plan[157] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 64: plan[160] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=301056 B to_delegate=1505280 B
+  partition 65: plan[163] TfLiteXNNPackDelegate (21 node(s)) in=602112 B out=301056 B to_delegate=602112 B
+  partition 66: plan[165] TfLiteXNNPackDelegate (8 node(s)) in=301056 B out=75460 B to_delegate=75460 B
+  partition 67: plan[167] TfLiteXNNPackDelegate (1 node(s)) in=75264 B out=196 B
+  partition 68: plan[170] TfLiteXNNPackDelegate (8 node(s)) in=196 B out=37681 B to_delegate=75313 B
+  partition 69: plan[172] TfLiteXNNPackDelegate (1 node(s)) in=37632 B out=49 B
+  partition 70: plan[175] TfLiteXNNPackDelegate (8 node(s)) in=49 B out=150528 B to_delegate=752640 B
+  partition 71: plan[178] TfLiteXNNPackDelegate (21 node(s)) in=301056 B out=150528 B to_delegate=301056 B
+  partition 72: plan[180] TfLiteXNNPackDelegate (9 node(s)) in=150528 B out=37681 B to_delegate=75313 B
+  partition 73: plan[182] TfLiteXNNPackDelegate (1 node(s)) in=37632 B out=49 B
+  partition 74: plan[185] TfLiteXNNPackDelegate (8 node(s)) in=49 B out=150528 B to_delegate=752640 B
+  partition 75: plan[188] TfLiteXNNPackDelegate (21 node(s)) in=301056 B out=150528 B to_delegate=301056 B
+  partition 76: plan[190] TfLiteXNNPackDelegate (9 node(s)) in=150528 B out=37681 B to_delegate=75313 B
+  partition 77: plan[192] TfLiteXNNPackDelegate (1 node(s)) in=37632 B out=49 B
+  partition 78: plan[195] TfLiteXNNPackDelegate (8 node(s)) in=49 B out=150528 B to_delegate=752640 B
+  partition 79: plan[198] TfLiteXNNPackDelegate (21 node(s)) in=301056 B out=150528 B to_delegate=301056 B
+  partition 80: plan[200] TfLiteXNNPackDelegate (9 node(s)) in=150528 B out=769 B to_delegate=769 B
+  partition 81: plan[202] TfLiteXNNPackDelegate (1 node(s)) in=768 B out=1 B
+  partition 82: plan[205] TfLiteXNNPackDelegate (6 node(s)) in=1 B out=6 B
+  total: in=28885436 B out=20175742 B all=49061178 B (delegate->delegate: 65200316 B)
+PARTITION_REPORT partitions=83 delegated_nodes=743 fallback_nodes=123 boundary_bytes=49061178 
+inter_partition_bytes=65200316 dynamic_boundary_tensors=0
+INFO: count=5 first=376992 curr=365576 min=360216 max=376992 avg=366217 std=5683 p5=360216 median=364632 p95=376992
+
+INFO: Running benchmark for at least 5 iterations and at least 0 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=370988 curr=366627 min=360872 max=370988 avg=364456 std=3832 p5=360872 median=362129 p95=370988
+
+INFO: [benchmark_litert_model.h:89] 
+========== BENCHMARK RESULTS ==========
+INFO: [benchmark_litert_model.h:92] Signature name:       serving_default
+INFO: [benchmark_litert_model.h:94] Model initialization: 276.13 ms
+INFO: [benchmark_litert_model.h:96] Warmup (first):       376.99 ms
+INFO: [benchmark_litert_model.h:98] Warmup (avg):         366.22 ms (5 runs)
+INFO: [benchmark_litert_model.h:100] Inference (avg):      364.46 ms (5 runs)
+INFO: [benchmark_litert_model.h:104] Inference (min):      360.87 ms
+INFO: [benchmark_litert_model.h:106] Inference (max):      370.99 ms
+INFO: [benchmark_litert_model.h:108] Inference (std):      3.83
+INFO: [benchmark_litert_model.h:115] Throughput:           0.39 MB/s
+INFO: [benchmark_litert_model.h:124] 
+Memory Usage:
+INFO: [benchmark_litert_model.h:126] Init footprint:       0.00 MB
+INFO: [benchmark_litert_model.h:128] Overall footprint:    118.01 MB
+INFO: [benchmark_litert_model.h:135] Peak memory usage not available. (peak_mem_mb <= 0)
+INFO: [benchmark_litert_model.h:138] ======================================
+
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000073f4e3a260, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000073f4e3a200, name=NpuAccelerator
+

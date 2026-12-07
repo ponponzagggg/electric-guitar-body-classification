@@ -1,0 +1,25 @@
+{
+  "cnn": {
+    "trials": [
+      {
+        "name": "long_lr1e-3",
+        "lr": 0.001,
+        "best_val_macro_f1": 0.6380977264918049,
+        "test_acc": 0.6222222222222222,
+        "test_macro_f1": 0.6178010360219157
+      },
+      {
+        "name": "long_lr3e-4",
+        "lr": 0.0003,
+        "best_val_macro_f1": 0.5813461253328325
+      }
+    ],
+    "chosen": {
+      "name": "long_lr1e-3",
+      "lr": 0.001,
+      "best_val_macro_f1": 0.6380977264918049,
+      "test_acc": 0.6222222222222222,
+      "test_macro_f1": 0.6178010360219157
+    }
+  }
+}

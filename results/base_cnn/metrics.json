@@ -1,0 +1,58 @@
+{
+  "model": "BaseCNN",
+  "image_size": 128,
+  "device": "cpu",
+  "seed": 42,
+  "best_epoch": 11,
+  "best_val_macro_f1": 0.5620309907687916,
+  "test_loss": 1.444893998834822,
+  "test_acc": 0.5577777777777778,
+  "test_macro_f1": 0.5567048104044644,
+  "per_class": {
+    "stratocaster": {
+      "precision": 0.5833333333333334,
+      "recall": 0.6533333333333333,
+      "f1": 0.6163522012578616,
+      "support": 75
+    },
+    "telecaster": {
+      "precision": 0.525,
+      "recall": 0.56,
+      "f1": 0.5419354838709678,
+      "support": 75
+    },
+    "les_paul": {
+      "precision": 0.9545454545454546,
+      "recall": 0.28,
+      "f1": 0.43298969072164956,
+      "support": 75
+    },
+    "sg": {
+      "precision": 0.8367346938775511,
+      "recall": 0.5466666666666666,
+      "f1": 0.6612903225806451,
+      "support": 75
+    },
+    "superstrat": {
+      "precision": 0.5876288659793815,
+      "recall": 0.76,
+      "f1": 0.6627906976744187,
+      "support": 75
+    },
+    "offset": {
+      "precision": 0.3474576271186441,
+      "recall": 0.5466666666666666,
+      "f1": 0.42487046632124353,
+      "support": 75
+    }
+  },
+  "class_weights": {
+    "stratocaster": 0.8064272403717041,
+    "telecaster": 0.8699021339416504,
+    "les_paul": 0.7255101799964905,
+    "sg": 0.8748974800109863,
+    "superstrat": 6.77142858505249,
+    "offset": 1.0622509717941284
+  },
+  "input": "raw full frame resized to 128, not cropped to the body box"
+}

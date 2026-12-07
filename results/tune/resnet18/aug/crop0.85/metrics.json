@@ -1,0 +1,82 @@
+{
+  "model": "resnet18",
+  "image_size": 224,
+  "batch_size": 32,
+  "device": "cuda",
+  "seed": 42,
+  "best_epoch": 7,
+  "best_val_macro_f1": 0.9621168574943355,
+  "hyperparameters": {
+    "head_lr": 0.001,
+    "tune_lr": 0.0001,
+    "head_epochs": 4,
+    "tune_epochs": 10
+  },
+  "augmentation": {
+    "enabled": true,
+    "train": {
+      "random_resized_crop": {
+        "scale": [
+          0.85,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ]
+      },
+      "horizontal_flip_p": 0.5,
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2,
+        "hue": 0.02
+      },
+      "rotation_degrees": 10,
+      "fill": 0
+    },
+    "eval": "resize"
+  },
+  "input": "full frame resized to 224, ImageNet normalization, not cropped to the body box",
+  "test_loss": 0.23620983733898887,
+  "test_acc": 0.9422222222222222,
+  "test_macro_f1": 0.9425026253885314,
+  "per_class": {
+    "stratocaster": {
+      "precision": 0.9852941176470589,
+      "recall": 0.8933333333333333,
+      "f1": 0.9370629370629371,
+      "support": 75
+    },
+    "telecaster": {
+      "precision": 0.9855072463768116,
+      "recall": 0.9066666666666666,
+      "f1": 0.9444444444444444,
+      "support": 75
+    },
+    "les_paul": {
+      "precision": 0.8888888888888888,
+      "recall": 0.96,
+      "f1": 0.923076923076923,
+      "support": 75
+    },
+    "sg": {
+      "precision": 0.9113924050632911,
+      "recall": 0.96,
+      "f1": 0.935064935064935,
+      "support": 75
+    },
+    "superstrat": {
+      "precision": 0.8987341772151899,
+      "recall": 0.9466666666666667,
+      "f1": 0.9220779220779222,
+      "support": 75
+    },
+    "offset": {
+      "precision": 1.0,
+      "recall": 0.9866666666666667,
+      "f1": 0.9932885906040269,
+      "support": 75
+    }
+  }
+}

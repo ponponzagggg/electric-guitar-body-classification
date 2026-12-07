@@ -1,1 +1,7 @@
-pillow
+torch>=2.4
+torchvision>=0.19
+pillow>=10
+numpy>=1.26
+matplotlib>=3.8
+opencv-python>=4.9
+ultralytics>=8.3

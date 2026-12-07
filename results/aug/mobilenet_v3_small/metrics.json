@@ -1,0 +1,76 @@
+{
+  "model": "mobilenet_v3_small",
+  "image_size": 224,
+  "batch_size": 64,
+  "device": "cuda",
+  "seed": 42,
+  "best_epoch": 9,
+  "best_val_macro_f1": 0.9274083623140267,
+  "test_loss": 0.2377150387108203,
+  "test_acc": 0.9288888888888889,
+  "test_macro_f1": 0.9291150220828942,
+  "per_class": {
+    "stratocaster": {
+      "precision": 0.918918918918919,
+      "recall": 0.9066666666666666,
+      "f1": 0.912751677852349,
+      "support": 75
+    },
+    "telecaster": {
+      "precision": 0.9428571428571428,
+      "recall": 0.88,
+      "f1": 0.9103448275862068,
+      "support": 75
+    },
+    "les_paul": {
+      "precision": 0.9452054794520548,
+      "recall": 0.92,
+      "f1": 0.9324324324324323,
+      "support": 75
+    },
+    "sg": {
+      "precision": 0.925,
+      "recall": 0.9866666666666667,
+      "f1": 0.9548387096774195,
+      "support": 75
+    },
+    "superstrat": {
+      "precision": 0.8536585365853658,
+      "recall": 0.9333333333333333,
+      "f1": 0.8917197452229298,
+      "support": 75
+    },
+    "offset": {
+      "precision": 1.0,
+      "recall": 0.9466666666666667,
+      "f1": 0.9726027397260273,
+      "support": 75
+    }
+  },
+  "augmentation": {
+    "enabled": true,
+    "train": {
+      "random_resized_crop": {
+        "scale": [
+          0.75,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ]
+      },
+      "horizontal_flip_p": 0.5,
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2,
+        "hue": 0.02
+      },
+      "rotation_degrees": 10,
+      "fill": 0
+    },
+    "eval": "resize"
+  },
+  "input": "full frame resized to 224, ImageNet normalization, not cropped to the body box"
+}

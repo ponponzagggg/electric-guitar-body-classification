@@ -1,0 +1,41 @@
+{
+  "model": "resnet18",
+  "image_size": 224,
+  "batch_size": 32,
+  "device": "cuda",
+  "seed": 42,
+  "best_epoch": 7,
+  "best_val_macro_f1": 0.9241974596793449,
+  "hyperparameters": {
+    "head_lr": 0.001,
+    "tune_lr": 0.0003,
+    "head_epochs": 4,
+    "tune_epochs": 10
+  },
+  "augmentation": {
+    "enabled": true,
+    "train": {
+      "random_resized_crop": {
+        "scale": [
+          0.75,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ]
+      },
+      "horizontal_flip_p": 0.5,
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2,
+        "hue": 0.02
+      },
+      "rotation_degrees": 10,
+      "fill": 0
+    },
+    "eval": "resize"
+  },
+  "input": "full frame resized to 224, ImageNet normalization, not cropped to the body box"
+}

@@ -1,0 +1,51 @@
+{
+  "model": "vgg16",
+  "image_size": 224,
+  "batch_size": 8,
+  "device": "cuda",
+  "seed": 42,
+  "best_epoch": 6,
+  "best_val_macro_f1": 0.9287887032770289,
+  "test_loss": 0.21825255541953456,
+  "test_acc": 0.9444444444444444,
+  "test_macro_f1": 0.9443273121359467,
+  "per_class": {
+    "stratocaster": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9333333333333333,
+      "f1": 0.9523809523809524,
+      "support": 75
+    },
+    "telecaster": {
+      "precision": 0.9444444444444444,
+      "recall": 0.9066666666666666,
+      "f1": 0.9251700680272109,
+      "support": 75
+    },
+    "les_paul": {
+      "precision": 0.9444444444444444,
+      "recall": 0.9066666666666666,
+      "f1": 0.9251700680272109,
+      "support": 75
+    },
+    "sg": {
+      "precision": 0.948051948051948,
+      "recall": 0.9733333333333334,
+      "f1": 0.9605263157894737,
+      "support": 75
+    },
+    "superstrat": {
+      "precision": 0.9,
+      "recall": 0.96,
+      "f1": 0.9290322580645162,
+      "support": 75
+    },
+    "offset": {
+      "precision": 0.961038961038961,
+      "recall": 0.9866666666666667,
+      "f1": 0.9736842105263157,
+      "support": 75
+    }
+  },
+  "input": "raw full frame resized to 224, ImageNet normalization, not cropped"
+}

@@ -1,0 +1,9 @@
+Oppo Reno 10. Same code as the Guitar shape demo.
+1280x720 NV21, rotated upright, stretch resize, normalize, int8 quantize.
+5 warmup runs, then 20 timed runs. Buffers for the frame are already filled.
+
+Base CNN size=128 mean=26.77 median=23.90 min=22.70 max=66.55
+ConvNeXt-Tiny size=224 mean=70.90 median=70.08 min=68.56 max=75.67
+
+The 224 row is the ImageNet preprocess shared by ConvNeXt-Tiny, ResNet-18, VGG-16, and MobileNetV3-Small.
+ConvNeXt-Tiny itself did not convert to TFLite. The demo runs the ResNet-18 int8 file.

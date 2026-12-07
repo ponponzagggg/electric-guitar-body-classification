@@ -1,0 +1,104 @@
+{
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "precision": "fp32",
+  "batch": 1,
+  "warmup": 5,
+  "note": "PyTorch eager, inference_mode, CUDA synchronize around each call. Input is a filled tensor, same exclusion as the phone invoke.",
+  "rows": [
+    {
+      "model": "base_cnn",
+      "params": 241958,
+      "input": 128,
+      "five_runs": {
+        "mean_ms": 1.3246599999774844,
+        "median_ms": 1.2095999999246487,
+        "min_ms": 1.1618000000908069,
+        "max_ms": 1.665199999933975,
+        "runs": 5
+      },
+      "fifty_runs": {
+        "mean_ms": 1.308563999996295,
+        "median_ms": 1.2440000000424334,
+        "min_ms": 1.071199999955752,
+        "max_ms": 1.8595000000232176,
+        "runs": 50
+      }
+    },
+    {
+      "model": "mobilenet_v3_small",
+      "params": 1524006,
+      "input": 224,
+      "five_runs": {
+        "mean_ms": 10.61419999998634,
+        "median_ms": 10.005900000010115,
+        "min_ms": 9.400899999945977,
+        "max_ms": 12.710299999980634,
+        "runs": 5
+      },
+      "fifty_runs": {
+        "mean_ms": 11.19436600000654,
+        "median_ms": 10.472100000015416,
+        "min_ms": 9.122100000013234,
+        "max_ms": 21.60109999999804,
+        "runs": 50
+      }
+    },
+    {
+      "model": "resnet18",
+      "params": 11179590,
+      "input": 224,
+      "five_runs": {
+        "mean_ms": 4.733800000008159,
+        "median_ms": 4.682999999999993,
+        "min_ms": 4.556100000058905,
+        "max_ms": 4.929299999957948,
+        "runs": 5
+      },
+      "fifty_runs": {
+        "mean_ms": 5.213810000002468,
+        "median_ms": 5.146700000068449,
+        "min_ms": 4.326099999957478,
+        "max_ms": 9.029399999917587,
+        "runs": 50
+      }
+    },
+    {
+      "model": "vgg16",
+      "params": 134285126,
+      "input": 224,
+      "five_runs": {
+        "mean_ms": 30.477860000019064,
+        "median_ms": 11.212600000021666,
+        "min_ms": 10.671500000057677,
+        "max_ms": 72.5788999999395,
+        "runs": 5
+      },
+      "fifty_runs": {
+        "mean_ms": 10.946041999998215,
+        "median_ms": 11.001800000030926,
+        "min_ms": 10.345400000005611,
+        "max_ms": 11.915799999997034,
+        "runs": 50
+      }
+    },
+    {
+      "model": "convnext_tiny",
+      "params": 27824742,
+      "input": 224,
+      "five_runs": {
+        "mean_ms": 21.15752000001976,
+        "median_ms": 21.52940000007675,
+        "min_ms": 19.92489999997815,
+        "max_ms": 21.8253000000459,
+        "runs": 5
+      },
+      "fifty_runs": {
+        "mean_ms": 11.164287999993121,
+        "median_ms": 10.600599999975202,
+        "min_ms": 9.552499999927022,
+        "max_ms": 21.854800000028263,
+        "runs": 50
+      }
+    }
+  ]
+}

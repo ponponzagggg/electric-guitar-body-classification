@@ -1,0 +1,461 @@
+﻿\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[preprint]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\setlist{itemsep=1pt,topsep=2pt}
+
+\makeatletter
+\renewcommand{\@noticestring}{AIST4010 Foundations of Applied Deep Learning, Fall 2026. Final project report.}
+\makeatother
+
+\title{Real-Time Classification of Electric Guitar\\Body Shapes on an Android Device}
+
+\author{
+  Thanapon Maiseaumsook\\
+  Student ID 1155198036\\
+  The Chinese University of Hong Kong\\
+  \texttt{github.com/ponponzagggg/electric-guitar-body-classification}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Guitar shops display dozens of instruments on one wall, and the body-shape family (Stratocaster, Telecaster, Les Paul, SG, Superstrat, Offset) is what a customer or a stock-taker usually needs first. I built an Android camera app that names the family of the guitar in the frame and shows ``Unknown'' when the top softmax probability is below 0.9. I merged 12 public datasets (27{,}642 images) into one six-class set with pixel-level deduplication and a frozen, class-balanced validation and test split of 75 boxed photos per class. I trained a small CNN from scratch and fine-tuned MobileNetV3-Small, ResNet-18, VGG-16 and ConvNeXt-Tiny with a two-phase schedule and class-weighted cross-entropy. On the public test split, ConvNeXt-Tiny reaches 0.971 accuracy and VGG-16 0.944; the scratch CNN reaches 0.558. After full-integer quantization, ResNet-18 and VGG-16 keep their accuracy (0.938 and 0.953) and run on the phone's NPU in 7.4\,ms and 36.1\,ms. MobileNetV3-Small collapses to 0.267 under the same conversion. On 667 photos I took in Tom Lee Music stores, accuracy drops to 0.52--0.61; with the 0.9 rule, VGG-16 and ConvNeXt-Tiny label about half of these photos and are right on 82--85\% of them. The gap between catalogue photos and shop walls, not the choice of backbone, is the main limit of the current system.
+\end{abstract}
+
+\section{Introduction}
+
+An electric guitar is usually described first by its body outline. Fender's Stratocaster and Telecaster, Gibson's Les Paul and SG, the Jazzmaster and Jaguar ``offset'' bodies, and the pointed ``Superstrat'' made by Ibanez, Jackson and others are copied by almost every other maker, so the outline says more about how an instrument looks and feels than the brand does. In a shop these outlines sit side by side on a crowded wall, often under a hang tag that is hard to read. Two users motivate this project: a customer who wants to know what kind of guitar they are looking at, and shop staff who want a count of each body type without reading every tag.
+
+The task is fine-grained image classification with three practical constraints. The classes are visually close (a Stratocaster and a Superstrat differ mainly in horn shape and headstock, an SG and a Les Paul in thickness and cutaways). The public data is mostly product photography, while the app sees a phone camera feed in a shop. And the model has to run on a mid-range phone in real time, which in the proposal I set at 33\,ms per frame on the NPU of an OPPO Reno10 (MediaTek Dimensity 7050). Peer-reviewed work on guitar body classification is scarce. The best journal result I found is about 75\% accuracy on six styles~\cite{torres2022}, and none of the public projects report integer inference on a phone.
+
+My plan followed the proposal: build a clean six-class dataset from public sources, compare a from-scratch CNN with ImageNet backbones of different sizes, convert them to 8-bit TensorFlow Lite, measure accuracy and latency on the phone, and test on store photos that never enter training. The contributions are:
+\begin{itemize}
+\item a reproducible six-class dataset built from 12 public sources, with exact deduplication and a frozen test split whose hash is recorded (Section~\ref{sec:data});
+\item a comparison of five models on accuracy, int8 accuracy, CPU and NPU latency on the target phone (Sections~\ref{sec:main}--\ref{sec:latency});
+\item an analysis of what breaks: MobileNetV3-Small's integer conversion, the confidence threshold, and the drop on 667 real store photos, with Grad-CAM error analysis (Sections~\ref{sec:threshold}--\ref{sec:gradcam});
+\item a working Android app (Figure~\ref{fig:app}) and all code, logs and models in the supporting archive.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/app_frames.pdf}
+\caption{Frames from a screen recording of the app running VGG-16 in a Tom Lee store. From left: a Gretsch Jet (out of scope) and a PRS SE (out of scope) are rejected as Unknown; the same PRS from another angle is accepted as Superstrat at 0.95, a wrong label; an Offset, a Stratocaster and a Telecaster are named correctly. The status line shows the top probability and the preprocessing and model time of that frame.}
+\label{fig:app}
+\end{figure}
+
+\section{Related work}
+
+\paragraph{Guitar classification.} Torres et al.\ trained compact CNNs on 5{,}400 web images in six styles (acoustic, double-cut, Les Paul, Telecaster, Stratocaster, ukulele) and tested fuzzy edge-detection preprocessing~\cite{torres2022}. Their best accuracy was 75.18\% with fuzzy Sobel edges, against 74.91\% for plain RGB, so the edge layer changed little. Ryabov et al.\ fine-tuned MobileNetV2 on Kabatova's 605-image, seven-class Roboflow set and reported 73.77\% test accuracy, with ES and SG as the main confusion~\cite{ryabov,kabatova}. Werner fine-tuned ResNet-34 and ResNet-50 on an 8{,}500-image archive of eleven Fender and Gibson models and reached 97.3\% and 98.8\% on a random validation split, with Jaguar versus Jazzmaster and ES versus Les Paul as the hard pairs~\cite{werner}; an earlier binary Les Paul versus Stratocaster model reached 95.4\%~\cite{wernerbinary}. I use his archive as one of my sources. Student projects show the same patterns: Wilkens reports above 90\% with a VGG-16 transfer model on seven Reverb body types and weaker classes where photos were scarce~\cite{wilkens}, GuitarDetect is one of few projects that treats Superstrat as a class~\cite{guitardetect}, and Sengupta warns about overfitting a wide network to a small scraped set~\cite{sengupta}. Tono et al.\ segment guitars in concert photos~\cite{tono2020}; that is localization rather than classification, but their images contain the same clutter (players, stands, several instruments) that shop photos contain. None of these works measures a quantized model on a phone or tests on photos from a different source than the training data, which are the two parts this project adds.
+
+\paragraph{Backbones and transfer learning.} Features learned on ImageNet~\cite{deng2009} transfer well to new classification tasks, and better ImageNet models tend to transfer better~\cite{yosinski2014,kornblith2019}. I compare four families that span two orders of magnitude in size: MobileNetV3-Small, which uses inverted residual blocks, squeeze-and-excitation and hard-swish and was designed for phones~\cite{sandler2018,howard2019}; ResNet-18 with residual connections~\cite{he2016}; VGG-16, a plain stack of $3{\times}3$ convolutions with large fully connected layers~\cite{simonyan2015}; and ConvNeXt-Tiny, a convolutional network modernized with depthwise $7{\times}7$ convolutions, LayerNorm and GELU~\cite{liu2022}. Training uses Adam and AdamW~\cite{kingma2015,loshchilov2019}, and class imbalance is handled with inverse-frequency weights, a simple form of the class-balanced loss of Cui et al.~\cite{cui2019}.
+
+\paragraph{On-device inference.} Integer-only quantization maps weights and activations to 8 bits with a scale and zero point per tensor or per channel, and lets phone NPUs run the whole graph~\cite{jacob2018,krishnamoorthi2018}. Mobile networks with depthwise convolutions are known to lose much more accuracy under post-training quantization than plain CNNs, because per-tensor ranges are dominated by a few channels~\cite{sheng2018,nagel2019}. Ignatov et al.\ show that NPU support and speed vary widely across phone chipsets and operator types~\cite{ignatov2019}, which matches what I saw on the Dimensity 7050.
+
+\paragraph{Rejecting uncertain predictions and dataset shift.} The maximum softmax probability is a standard baseline for detecting misclassified or out-of-distribution inputs~\cite{hendrycks2017}, and selective classification trades coverage for accuracy by abstaining below a threshold~\cite{geifman2017}. Modern networks tend to be over-confident~\cite{guo2017}, so a fixed threshold does not guarantee a fixed accuracy, especially under dataset shift~\cite{torralba2011}. Grad-CAM~\cite{selvaraju2017} highlights the image regions behind a prediction, and I use it to check whether errors come from the body outline or from the background. For cropping store photos I use the open-vocabulary detector YOLO-World~\cite{cheng2024}.
+
+\section{Data}
+\label{sec:data}
+
+\subsection{Sources}
+
+I collected 13 public datasets (Table~\ref{tab:sources}): twelve Roboflow Universe projects, including the University of Washington set~\cite{roboflow}, plus Werner's archive~\cite{werner}. Kabatova's set~\cite{kabatova}, which the proposal listed, was not included. Six are exported as class folders and seven as YOLOv8 detection sets in which each guitar has a box and a model label. Set 5 was dropped: its folder names, which list whole product titles, cannot be extracted on Windows, and many of its photos crop off the body. The remaining 12 sets contain 27{,}642 images.
+
+\begin{table}[t]
+\caption{Public sources. ``Used'' counts images in the final split after label mapping and deduplication.}
+\label{tab:sources}
+\centering
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{rllrrrrr}
+\toprule
+Id & Source (Roboflow slug unless noted) & Format & Images & Used & Train & Val & Test\\
+\midrule
+1 & \texttt{swleeyg-gmail-com/guitar-boogie-2} & folder & 2{,}111 & 986 & 861 & 65 & 60\\
+2 & Werner archive~\cite{werner} & folder & 8{,}500 & 4{,}801 & 4{,}789 & 6 & 6\\
+3 & \texttt{felipe-zx8mw/guitars-classification} & folder & 6{,}562 & 3{,}921 & 3{,}921 & 0 & 0\\
+4 & \texttt{university-of-washington-4vqde/...}~\cite{roboflow} & folder & 3{,}602 & 2{,}159 & 2{,}159 & 0 & 0\\
+5 & \texttt{gilded-6esmg/gilded} & folder & 1{,}893 & -- & -- & -- & --\\
+6 & \texttt{swleeyg-gmail-com/guitar-boogie} & YOLO & 2{,}428 & 144 & 80 & 33 & 31\\
+7 & \texttt{yolov10new/gt-type-detection} & YOLO & 2{,}203 & 1{,}002 & 555 & 229 & 218\\
+8 & \texttt{guitars/guitar-detection-2.0} & YOLO & 1{,}057 & 0 & 0 & 0 & 0\\
+9 & \texttt{guitar-identifier/shape-model-identifier} & YOLO & 603 & 452 & 273 & 85 & 94\\
+10 & \texttt{aiapplied/classification\_electric\_guitar} & folder & 284 & 74 & 74 & 0 & 0\\
+11 & \texttt{aiapplied/object\_guitar} & YOLO & 137 & 85 & 47 & 15 & 23\\
+12 & \texttt{my-projects-iht7n/common-electric-...} & YOLO & 104 & 20 & 11 & 3 & 6\\
+13 & \texttt{uninorte-g08zd/guitarra} & YOLO & 90 & 54 & 28 & 14 & 12\\
+\midrule
+ & Total (sets 1--4, 6--13) & & 27{,}642 & 13{,}698 & 12{,}798 & 450 & 450\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Labels and deduplication}
+
+Every folder name and YOLO class name is lower-cased, stripped of punctuation and looked up in one alias table (for example \texttt{"02 les pauls"} and \texttt{"gibson les paul"} map to Les Paul; \texttt{"jazzmaster"}, \texttt{"jaguar"} and \texttt{"fender offset"} map to Offset). Names outside the six families (ES, Explorer, Flying V, Mustang, acoustic and others) are dropped. YOLO boxes that label pickup layouts rather than bodies (\texttt{"hss pickup"}, \texttt{"importantguitar"}) are ignored.
+
+Many images appear in several Roboflow projects. I hash the decoded pixels of every image with SHA-256 together with its mode and size, which finds 1{,}807 exact duplicates. Each group of identical images is then resolved to one image or rejected: if any copy comes from a YOLO set, every YOLO copy must contain exactly one body box and all copies must agree on the family. Groups with no in-scope label, several guitars or conflicting labels are rejected. Of 25{,}835 pixel groups, 13{,}698 survive. Set 8 loses all its images here because its boxes use classes outside the six families.
+
+\subsection{Split}
+
+Validation and test are what the project is judged on, so I built them from the cleanest images and froze them before training any model. Both splits take 75 images per class at random (seed 42) from photos with exactly one YOLO body box, which guarantees one guitar per image and a human-drawn label. Offset is the exception: only 18 boxed Offset photos survive deduplication, so 137 of its 150 evaluation photos are folder-labelled Jazzmasters and Jaguars from sets 1 and 2. Everything else goes to training. The result is 12{,}798 training images, 450 validation and 450 test images (Figure~\ref{fig:counts}). Training is imbalanced: Les Paul has 2{,}940 images and Superstrat 315, because the folder datasets barely contain Superstrats. The SHA-256 of the sorted validation and test file list is stored in \texttt{data/splits/summary.json}, and rebuilding the split from the raw data reproduces the manifest row for row.
+
+Figure~\ref{fig:examples} shows one boxed and one folder image per class. Folder images are mostly catalogue shots on plain backgrounds; boxed images more often show a guitar on a stand, held by a player, or with text overlays. Within the boxed sets I still found label noise: some photos labelled with one body box contain several guitars, and one Offset test photo shows only a headstock (Section~\ref{sec:gradcam}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/counts.pdf}
+\caption{Left: images per class and split after deduplication. Validation and test are balanced at 75; training is not. Right: where the in-scope labels come from. Superstrat is almost entirely boxed photos, Offset almost entirely folder photos.}
+\label{fig:counts}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/examples.pdf}
+\caption{One random boxed test image (top) and one folder training image (bottom) per class, with the source set.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Tom Lee store photos}
+
+To test the setting the app is meant for, I photographed guitars on the walls and stands of Tom Lee Music stores in Hong Kong with a Canon EOS 5D Mark II and sorted them into the six folders with a small labelling tool (\texttt{scripts/label\_tomlee.py}). The set has 667 photos: Stratocaster 188, Superstrat 141, Telecaster 110, Les Paul 102, Offset 94, SG 32. These photos never enter training or model selection. They differ from the public data in several ways: portrait $3{:}2$ frames at $5616{\times}3744$, warm shop lighting, neighbouring guitars in most frames, and many models that are not the Fender and Gibson originals (Yamaha Revstar, Gretsch Jet, Ibanez and ESP superstrats, Squier variants). I filed such models under the nearest family, which makes some labels debatable; the SG folder, for example, is mostly double-cutaway Revstars. The proposal planned this set to be taken with the Reno10; I used the Canon because it was available and gives sharper photos, so the set measures the shop domain rather than the phone camera.
+
+\section{Approach}
+
+\subsection{Preprocessing and augmentation}
+
+Every image is resized to a square without cropping (stretching portrait and landscape frames), converted to a tensor and normalized: ImageNet mean and standard deviation at $224{\times}224$ for the pretrained backbones, mean and standard deviation 0.5 at $128{\times}128$ for the scratch CNN. The app does the same resize on the camera frame, so training and deployment see the same geometry. The default training augmentation is a horizontal flip with probability 0.5. I also trained an augmented variant with random resized crop (area 0.75--1, aspect 0.75--1.33), colour jitter (brightness, contrast and saturation 0.2, hue 0.02) and rotation up to $10^\circ$ (Figure~\ref{fig:aug}). Section~\ref{sec:ablation} shows that the heavier pipeline did not help the fine-tuned models, so the reported models use flip only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/augmentation.pdf}
+\caption{Training transforms on one Stratocaster. The final models use resize and flip; crop, colour jitter and rotation form the augmented variant in Table~\ref{tab:ablation}.}
+\label{fig:aug}
+\end{figure}
+
+\subsection{Models}
+
+\begin{itemize}
+\item \textbf{Base CNN} (0.24\,M parameters), trained from scratch: four blocks of $3{\times}3$ convolution, batch normalization, ReLU and $2{\times}2$ max pooling with 32, 64, 128 and 128 channels, then global average pooling and a linear layer. It is the non-pretrained baseline.
+\item \textbf{MobileNetV3-Small} (1.5\,M)~\cite{howard2019}, the phone-oriented candidate from the proposal.
+\item \textbf{ResNet-18} (11.2\,M)~\cite{he2016}, the accuracy reference from the proposal.
+\item \textbf{VGG-16} (134.3\,M)~\cite{simonyan2015}, added because plain convolutions and fully connected layers are the easiest graph for an NPU to run in full.
+\item \textbf{ConvNeXt-Tiny} (27.8\,M)~\cite{liu2022}, the strongest ImageNet model in the comparison.
+\end{itemize}
+The four pretrained models start from the torchvision \texttt{IMAGENET1K\_V1} weights, and their last linear layer is replaced with a six-way layer. I did not train the multilayer perceptron baseline listed in the proposal; the scratch CNN serves as the no-pretraining reference.
+
+\subsection{Training}
+
+The pretrained models are trained in two phases. In the head phase only the new linear layer is trained (AdamW~\cite{loshchilov2019}, learning rate $10^{-3}$, weight decay $10^{-4}$, at most 4 epochs, early stop after 2 epochs without improvement), and the backbone stays in evaluation mode so batch-norm statistics and dropout are not disturbed. In the fine-tune phase all layers are trained with learning rate $10^{-4}$ for at most 10 epochs with patience 3. The scratch CNN uses Adam~\cite{kingma2015} with learning rate $10^{-3}$ for at most 12 epochs with patience 3. Batch sizes are 64 for the CNN and MobileNet, 32 for ResNet-18 and 8 for VGG-16 and ConvNeXt-Tiny, chosen to fit the 6\,GB RTX~3060 Laptop GPU used for training.
+
+The loss is cross-entropy with class weight $w_c = N / (6\,n_c)$, where $N = 12{,}798$ and $n_c$ is the training count of class $c$. This gives Superstrat a weight of 6.77 and the other classes 0.73--1.06. After every epoch I compute macro-F1 on the validation split and keep the weights of the best epoch across both phases. Macro-F1 rather than accuracy is used for selection because it weights the six classes equally, although on a balanced split the two are nearly the same. The test split is scored once, with the selected weights. All runs use seed 42.
+
+\subsection{Integer conversion and deployment}
+\label{sec:convert}
+
+Each checkpoint is exported to ONNX (opset 18) and converted to TensorFlow Lite with \texttt{onnx2tf}, using full-integer post-training quantization with per-channel weights, int8 inputs and outputs, and 100 evenly spaced training images as the calibration set~\cite{jacob2018,krishnamoorthi2018}. For VGG-16 I used \texttt{onnx2tf} only to write a SavedModel and quantized that with the TensorFlow Lite converter using the same calibration images. ConvNeXt-Tiny's blocks permute to channels-last, apply LayerNorm and two linear layers, and permute back; the integer converter failed on that pattern, so I rewrote each block as a channels-first LayerNorm and two $1{\times}1$ convolutions with the same weights (maximum logit difference below $10^{-4}$).
+
+On the phone I measured each int8 file with LiteRT's \texttt{benchmark\_litert\_model} over adb: 5 warm-up runs, then the mean of 5 timed runs, on the CPU (XNNPACK, 4 threads) and on the NPU through the MediaTek NeuroPilot compiler and dispatch plugins. The app (Kotlin, CameraX) takes $1280{\times}720$ YUV frames, rotates them upright, resizes them bilinearly to the model input, normalizes and quantizes them, and runs the TensorFlow Lite interpreter with the NNAPI delegate, falling back to the CPU if the delegate fails. It shows the top class when its softmax probability is at least 0.9 and ``Unknown'' otherwise. The proposal used 0.8; the app uses the stricter 0.9, and Section~\ref{sec:threshold} reports both.
+
+\section{Experiments}
+
+\subsection{Model comparison}
+\label{sec:main}
+
+Table~\ref{tab:main} compares the five models on the frozen test split, and Figure~\ref{fig:curves} shows their training curves. All four pretrained models are far ahead of the scratch CNN (0.92--0.97 against 0.56), which is the clearest result of the project: 12{,}798 images are not enough to learn body-shape features from scratch in 12 epochs, while ImageNet features need only a few epochs of fine-tuning. The CNN's training accuracy is still rising at 0.65 when it stops, so it under-fits rather than over-fits. A longer 20-epoch run with augmentation raises it to 0.622 (Table~\ref{tab:ablation}), still 0.30 below MobileNet.
+
+Among the pretrained models, accuracy follows ImageNet quality more than size: ConvNeXt-Tiny (0.971) is best with a fifth of VGG-16's parameters, and VGG-16 (0.944), ResNet-18 (0.940) and MobileNetV3-Small (0.922) are within 2.2 points of each other. With 450 test images, a 95\% binomial interval around 0.94 is about $\pm$2.2 points, so the order of those three is not reliable; ConvNeXt's lead over MobileNet is. ConvNeXt peaks on the first fine-tune epoch and then slowly declines, while VGG-16's validation score is noisy (batch size 8) and peaks on its sixth fine-tune epoch. Training accuracy reaches 0.95--0.99 against 0.93--0.98 validation macro-F1, a small gap.
+
+\begin{table}[t]
+\caption{Test results (450 images, 75 per class). Per-class columns are F1. ``Best'' is the phase and epoch of the selected weights. Int8 is the full-integer TFLite file on the same images.}
+\label{tab:main}
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrcccccccccc}
+\toprule
+Model & Params & Best & Acc. & Macro-F1 & Strat & Tele & LP & SG & Super & Offset & Int8 acc.\\
+\midrule
+Base CNN & 0.24\,M & ep 11 & 0.558 & 0.557 & 0.616 & 0.542 & 0.433 & 0.661 & 0.663 & 0.425 & 0.562\\
+MobileNetV3-S & 1.5\,M & tune 9 & 0.922 & 0.922 & 0.921 & 0.901 & 0.928 & 0.973 & 0.872 & 0.939 & 0.267\\
+ResNet-18 & 11.2\,M & tune 3 & 0.940 & 0.940 & 0.932 & 0.908 & 0.946 & 0.980 & 0.897 & 0.980 & 0.938\\
+VGG-16 & 134.3\,M & tune 6 & 0.944 & 0.944 & 0.952 & 0.925 & 0.925 & 0.961 & 0.929 & 0.974 & \textbf{0.953}\\
+ConvNeXt-T & 27.8\,M & tune 1 & \textbf{0.971} & \textbf{0.971} & 0.966 & 0.973 & 0.960 & 0.987 & 0.947 & 0.993 & \textbf{0.953}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/curves.pdf}
+\caption{Training accuracy and validation macro-F1 per epoch. The dashed line separates the head phase from full fine-tuning; the dot marks the selected epoch.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/confusion.pdf}
+\caption{Test confusion matrices (rows are the true class, 75 each).}
+\label{fig:confusion}
+\end{figure}
+
+The confusion matrices (Figure~\ref{fig:confusion}) show which shapes are confused. For MobileNet, ResNet-18 and VGG-16 the largest off-diagonal entries go into Superstrat: Telecasters (4--9 per model) and Stratocasters (2--5) predicted as Superstrat. This is the effect of the 6.77 class weight, which buys Superstrat recall (0.91--0.99) at the cost of its precision (0.82--0.95). Les Paul and SG exchange a few images, as in the milestone. The scratch CNN spreads errors across all classes and over-predicts Offset and Superstrat.
+
+\subsection{Augmentation and hyperparameter search}
+\label{sec:ablation}
+
+The milestone pilot used the full augmentation pipeline. On the merged data I trained the models both ways (Table~\ref{tab:ablation}). For the pretrained models the heavy pipeline did not help: ResNet-18 gains 0.005 validation macro-F1 but loses 0.024 test accuracy, MobileNet loses 0.013 on validation and gains 0.007 on test, and VGG-16 was 0.09 lower on validation after the head phase (0.683 against 0.777), so I stopped that run. For the scratch CNN the heavy pipeline hurt at 12 epochs (0.473 test) and helped when given 20 epochs (0.622), which fits the picture of a model that needs more training rather than more regularization. I kept flip-only augmentation for the final models.
+
+I then ran a small search on the augmented MobileNet and ResNet runs, choosing by mean validation macro-F1 of the two models. A milder crop (area 0.85--1) was the best setting (mean 0.951 against 0.942 for the default), and fine-tune learning rates of $3{\times}10^{-5}$ and $3{\times}10^{-4}$ were both worse. The milder crop gives test accuracy 0.927 (MobileNet) and 0.942 (ResNet-18), within 0.5 points of the flip-only models. The search did not change the conclusion that augmentation is not where the remaining error is.
+
+\begin{table}[t]
+\caption{Augmentation ablation and validation search. Val is the best validation macro-F1; test accuracy is shown for the selected runs only. ``Full'' is crop, flip, colour jitter and rotation.}
+\label{tab:ablation}
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+Model & Setting & Epochs & Val macro-F1 & Test acc. & Test macro-F1\\
+\midrule
+\multirow{4}{*}{Base CNN} & flip only, lr $10^{-3}$ & 12 & 0.562 & 0.558 & 0.557\\
+ & full & 10 of 12 & 0.491 & 0.473 & 0.477\\
+ & full, lr $10^{-3}$ & 20 & 0.638 & 0.622 & 0.618\\
+ & full, lr $3{\times}10^{-4}$ & 20 & 0.581 & -- & --\\
+\midrule
+\multirow{5}{*}{MobileNetV3-S} & flip only & 4+10 & 0.940 & 0.922 & 0.922\\
+ & full & 4+10 & 0.927 & 0.929 & 0.929\\
+ & full, crop 0.85--1 & 4+10 & 0.940 & 0.927 & 0.928\\
+ & full, tune lr $3{\times}10^{-5}$ & 4+10 & 0.916 & -- & --\\
+ & full, tune lr $3{\times}10^{-4}$ & 4+10 & 0.944 & -- & --\\
+\midrule
+\multirow{5}{*}{ResNet-18} & flip only & 4+6 & 0.951 & 0.940 & 0.940\\
+ & full & 4+5 & 0.956 & 0.916 & 0.917\\
+ & full, crop 0.85--1 & 4+10 & 0.962 & 0.942 & 0.943\\
+ & full, tune lr $3{\times}10^{-5}$ & 4+10 & 0.956 & -- & --\\
+ & full, tune lr $3{\times}10^{-4}$ & 4+10 & 0.924 & -- & --\\
+\midrule
+\multirow{2}{*}{VGG-16} & flip only & 4+9 & 0.929 & 0.944 & 0.944\\
+ & full (stopped after head) & 4 & 0.683 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Integer quantization}
+\label{sec:quant}
+
+The last column of Table~\ref{tab:main} is the int8 TFLite accuracy on the same 450 images. The scratch CNN, ResNet-18 and VGG-16 keep their float accuracy within one point; VGG-16 even scores 0.953 against 0.944, a difference of four images that I treat as noise. ConvNeXt-Tiny drops from 0.971 to 0.953 after the channels-first rewrite. MobileNetV3-Small collapses from 0.922 to 0.267. To locate the problem I scored the other files the converter wrote for MobileNet: the float32 TFLite file gives 0.922, the same as PyTorch, so the conversion itself is correct; weight-only int8 gives 0.931; but the integer files with 16-bit activations score 0.167, chance level. The failure is therefore not the precision of 8-bit activations. It is more likely an operator in the squeeze-and-excitation or hard-swish blocks that the integer path handles wrongly, on top of the known sensitivity of depthwise convolutions to per-tensor activation ranges~\cite{sheng2018,nagel2019}. The phone's XNNPACK delegate also refuses to prepare the int8 MobileNet graph (Section~\ref{sec:latency}). Quantization-aware training or a quantization-friendly MobileNet variant would be the next thing to try; I did not have time.
+
+\subsection{Latency on the phone}
+\label{sec:latency}
+
+\begin{table}[t]
+\caption{Latency on the OPPO Reno10 (LiteRT benchmark, mean of 5 runs after 5 warm-ups, model only) and on the training GPU (PyTorch fp32, batch 1, median of 50 runs). ``Partial'' means the NPU ran only part of the graph and the rest fell back to the CPU.}
+\label{tab:latency}
+\centering
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & Phone CPU, fp32 & Phone NPU, int8 & Phone NPU, partial & RTX 3060 Laptop, fp32\\
+\midrule
+Base CNN (128 px) & 1.76\,ms & 2.92\,ms & -- & 1.24\,ms\\
+MobileNetV3-Small & 4.21\,ms & failed & 16.85\,ms (10 of 19 nodes) & 10.47\,ms\\
+ResNet-18 & 16.12\,ms & \textbf{7.41\,ms} & -- & 5.15\,ms\\
+VGG-16 & 119.92\,ms & 36.08\,ms & -- & 11.00\,ms\\
+ConvNeXt-Tiny & 263.50\,ms & failed & 364.46\,ms (743 of 866 nodes) & 10.60\,ms\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:latency} and Figure~\ref{fig:latency} show the speed side. The NPU runs the whole int8 graph of the scratch CNN, ResNet-18 and VGG-16 in one partition. ResNet-18 takes 7.41\,ms, well under the 33\,ms target, and VGG-16 takes 36.08\,ms, just over it, but 3.3 times faster than its float model on the CPU. For the small CNN the NPU is slower than the CPU (2.92 against 1.76\,ms), because the fixed cost of handing a tiny graph to the accelerator outweighs the compute. MobileNet's int8 graph does not compile in full for the NPU; letting the unsupported nodes fall back to the CPU gives 16.85\,ms, four times slower than its float model on the CPU, because the graph is split into 10 partitions with data copied between them. ConvNeXt-Tiny has the same problem at a larger scale: 123 of 866 nodes fall back to the CPU in 83 partitions, and the partial NPU run (364\,ms) is slower than the float CPU run (264\,ms). The training GPU shows a very different ranking: there all four backbones take 5--11\,ms, so desktop latency says little about phone latency.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/latency.pdf}
+\caption{Test accuracy against phone latency. Grey lines join a model's float CPU and int8 NPU points. Only ResNet-18 and the scratch CNN are under 33\,ms on the NPU.}
+\label{fig:latency}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\vspace{-11.6em}
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+\toprule
+In the app (VGG-16) & Prep & Model\\
+\midrule
+Synthetic frame, 224 px & 70.9\,ms & --\\
+Synthetic frame, 128 px & 26.8\,ms & --\\
+Live, while recording & 107--217\,ms & 562--793\,ms\\
+\bottomrule
+\end{tabular}}
+\captionof{table}{Time per frame inside the app. ``Prep'' is the Kotlin YUV-to-int8 conversion; live numbers are the range shown on the status line in the demo recording.}
+\label{tab:app}
+\end{minipage}
+\end{figure}
+
+The benchmark numbers do not carry over to the app yet (Table~\ref{tab:app}). In the demo recording, VGG-16 takes 560--790\,ms per frame inside the app instead of 36\,ms, and preprocessing takes another 110--220\,ms. Two causes are clear from the code. The app uses the standard TensorFlow Lite interpreter with the NNAPI delegate, not the MediaTek dispatch path the benchmark uses, so it is likely running most of VGG-16 on the CPU, and the screen recorder competes for the same CPU and memory bandwidth. The preprocessing converts YUV to RGB and resizes pixel by pixel in Kotlin, which costs 71\,ms per $224{\times}224$ frame even on a synthetic frame. Moving the app to the LiteRT compiled-model API with the NPU accelerator and doing the colour conversion on the GPU or with a vectorized library are the obvious fixes. As it stands the app updates about once per second, which is usable for pointing at one guitar but is not the 30 frames per second the proposal aimed for.
+
+\subsection{Confidence threshold}
+\label{sec:threshold}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/threshold.pdf}
+\caption{Accuracy on the photos the model labels, against the share of photos it labels, as the threshold on the top softmax probability goes from 0 to 0.99. Dots mark the app's threshold of 0.9. Float models.}
+\label{fig:threshold}
+\end{figure}
+
+The app rejects predictions below 0.9. Figure~\ref{fig:threshold} shows the trade-off this makes~\cite{geifman2017,hendrycks2017}. On the public test split the pretrained models are confident: at 0.9, VGG-16 labels 90.9\% of the photos with 97.6\% accuracy, and ConvNeXt-Tiny 93.6\% with 99.0\%. Counting every rejected in-class photo as wrong, as the proposal's metric does, VGG-16 scores 0.887 and ConvNeXt 0.927 at 0.9, and 0.904 and 0.940 at the proposal's 0.8. The scratch CNN is rarely confident: it labels only 6.4\% of test photos at 0.9. So the rule works only once the model is already accurate, as the milestone found.
+
+\subsection{Store photos}
+\label{sec:store}
+
+\begin{table}[t]
+\caption{Accuracy on the 667 Tom Lee store photos (never used in training). Coverage and accepted accuracy use the app's 0.9 threshold. ``Overall at 0.8'' counts rejections as errors, the metric in the proposal.}
+\label{tab:store}
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+& & & \multicolumn{2}{c}{Threshold 0.9} & Overall & \multicolumn{3}{c}{Accuracy by detected guitars}\\
+\cmidrule(lr){4-5}\cmidrule(lr){7-9}
+Model & Acc. & Macro-F1 & Coverage & Accepted acc. & at 0.8 & one (365) & several (271) & none (31)\\
+\midrule
+Base CNN & 0.258 & 0.206 & 0.042 & 0.286 & 0.028 & -- & -- & --\\
+MobileNetV3-S & 0.519 & 0.451 & 0.589 & 0.626 & 0.414 & 0.548 & 0.491 & 0.419\\
+ResNet-18 & 0.541 & 0.495 & 0.508 & 0.699 & 0.409 & 0.603 & 0.476 & 0.387\\
+VGG-16 & 0.577 & 0.518 & 0.477 & 0.818 & 0.445 & 0.608 & 0.546 & 0.484\\
+ConvNeXt-T & \textbf{0.606} & \textbf{0.534} & 0.534 & \textbf{0.846} & \textbf{0.499} & 0.636 & 0.572 & 0.548\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:store} is the result that matters most for the app, and it is much worse than the public test. Accuracy falls from 0.92--0.97 to 0.52--0.61, and macro-F1 to 0.45--0.53. The order of the models is the same as on the public test, so better ImageNet features still help, but the drop (0.37--0.40 for every pretrained model) is several times larger than the differences between them. Under the proposal's metric (threshold 0.8, rejections counted as errors) the best model scores 0.499, far from the 0.85 target. The threshold still does useful work: at 0.9, ConvNeXt labels about half of the photos and is right on 84.6\% of those, and VGG-16 on 81.8\%. The curves in Figure~\ref{fig:threshold} (right) fall steadily, so a higher threshold buys more accuracy at the cost of labelling fewer guitars.
+
+Per class, VGG-16 recognizes Telecasters (recall 0.87) and Offsets (0.71) best, Stratocasters (0.40) and Les Pauls (0.44) poorly, and almost no SGs (3 of 32). Stratocasters go mostly to Superstrat (40 of 188), Telecaster (28) and SG (23). Figure~\ref{fig:store} shows typical cases: correct photos are close-ups of a single classic model, and errors are often instruments that are not Fender or Gibson designs (a Revstar in the SG folder, an HH Stratocaster-style guitar that looks like a Superstrat) or guitars seen at an angle with neighbours in the frame. Part of the drop is therefore label ambiguity in my own set, and part is the shop domain.
+
+To separate the two, I used YOLO-World~\cite{cheng2024} with the prompt ``guitar'' to count and crop guitars. It finds exactly one guitar in 365 photos, several in 271 and none in 31. Every model is 6--13 points more accurate on single-guitar photos than on multi-guitar ones (VGG-16: 0.608 against 0.546). Cropping to the largest detected guitar with 4\% padding, the body-crop ablation from the proposal, changes accuracy by at most 3 points in either direction (VGG-16 0.582 on the 636 cropped photos against 0.582 on the same photos uncropped; ResNet-18 +0.025; ConvNeXt $-$0.012). So clutter costs some accuracy, but the crop does not recover it, and even single-guitar photos stay near 0.6. The larger part of the gap is the change in appearance from catalogue images to shop photos and the store's mix of models, which only store-like training data can fix.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/tomlee_examples.pdf}
+\caption{Random Tom Lee photos with VGG-16 predictions: correct (top) and wrong (bottom) for each class. ``Unknown'' means the top probability is below 0.9; the number is that probability.}
+\label{fig:store}
+\end{figure}
+
+\subsection{What the model looks at}
+\label{sec:gradcam}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gradcam_vgg16.pdf}
+\caption{Grad-CAM for VGG-16 on the public test split (last convolutional block). Top: the first correct image of each class. Bottom: the six most confident errors, at most two per true class.}
+\label{fig:gradcam}
+\end{figure}
+
+Figure~\ref{fig:gradcam} shows Grad-CAM~\cite{selvaraju2017} for VGG-16. On correct predictions the heat sits on the parts that separate the families: the horns and upper cutaway of the Stratocaster, SG and Les Paul, the single cutaway and control plate of the Telecaster, and the offset waist and bridge of the Jaguar. The network looks at the body, not the headstock or the background. The most confident errors (probability 0.98--1.00) fall into three kinds. Two are label problems in the test split: a photo labelled Offset shows only a Fender headstock, and a ``Stratocaster'' with two humbuckers and a dark finish is, by its pickups and horns, closer to a Superstrat. Three are dark-finished guitars predicted as Superstrat: two Telecasters, where the network attends to the upper horn and pickups rather than the single cutaway, and a Stratocaster with a dark burst. The last is an SG lying at an angle on a rug, predicted as Les Paul. None of the confident errors is caused by background objects. Together with Section~\ref{sec:store}, this suggests the classifier has learned outline features that work on clean photos but are thrown off by unusual finishes, angles and pickups, which are common in a shop.
+
+\subsection{Choosing the deployed model}
+
+ConvNeXt-Tiny is the most accurate model on both test sets but cannot run on the NPU, and its 264\,ms CPU latency is too slow. MobileNetV3-Small, the proposal's choice, fails integer conversion. Of the models that run fully on the NPU, VGG-16 has the best int8 accuracy (0.953 test, 0.577 store) at 36\,ms, and ResNet-18 is 1.5 points lower on the test split and 3.6 points lower on the store photos at 7.4\,ms. I used VGG-16 for the demo in Figure~\ref{fig:app}; the app also ships the int8 Base CNN, MobileNetV3-Small and ResNet-18 files and switches between models from a drop-down. If the app is moved to the NPU path and the 33\,ms budget is strict, ResNet-18 is the right choice.
+
+\section{Conclusion}
+
+I built a six-class guitar body-shape dataset from 12 public sources with exact deduplication and a frozen balanced test split, compared five models on accuracy and on a real phone, and shipped an Android app that rejects low-confidence frames. ImageNet fine-tuning is essential (0.92--0.97 test accuracy against 0.56 from scratch), and ConvNeXt-Tiny is the most accurate model. On the phone, the deciding factor was which graphs the NPU can run: ResNet-18 and VGG-16 quantize without loss and run in 7.4 and 36.1\,ms, while MobileNetV3-Small and ConvNeXt-Tiny, the smallest and the most accurate models, did not convert cleanly. The main lesson is the size of the shift from public product photos to a real shop: the same models score 0.52--0.61 on my 667 store photos, and cropping to the guitar does not close the gap. The 0.9 confidence rule keeps the app's visible answers about 82--85\% correct on those photos by declining to label half of them.
+
+The proposal's targets were partly met. The 33\,ms NPU target is met by ResNet-18 in the benchmark, but the app itself is far slower because of its interpreter path and Kotlin preprocessing. The 0.85 accuracy target on store photos is not met. The next steps follow from the analysis: add store and phone photos to training (holding out whole stores for testing), relabel the ambiguous store models or add an ``other'' class, try quantization-aware training for MobileNet and ConvNeXt, and move the app to the LiteRT NPU path with GPU preprocessing.
+
+\section*{Use of AI tools}
+
+As the course allows, I used AI assistants. Cursor was used during development, as recorded in the milestone AI-use note and the commit history. Kiro (Claude) refactored the code into its final package layout, wrote the evaluation, Grad-CAM, figure and export scripts, ran the store-photo, threshold, crop and int8 re-scoring experiments from the saved checkpoints, and drafted this report from the logged results. Every number in the report comes from files in the supporting archive (\texttt{results/}, \texttt{data/splits/}).
+
+\begin{small}
+\bibliographystyle{plain}
+\begin{thebibliography}{99}
+
+\bibitem{torres2022} C.~Torres, C.~I.~Gonz\'alez, and G.~E.~Martinez. Fuzzy edge-detection as a preprocessing layer in deep neural networks for guitar classification. \textit{Sensors}, 22(15):5892, 2022.
+
+\bibitem{ryabov} I.~D.~Ryabov, T.~E.~Lugovaia, and V.~K.~Denisenko. Classification of electric guitar types using MobileNetV2 and transfer learning. \textit{Management. Economics. Informatics}, 2(1):219--241, 2026.
+
+\bibitem{kabatova} A.~Kabatova. What guitar is it? Roboflow Universe, 2023. \url{https://universe.roboflow.com/anna-kabatova-jvgw3/what-guitar-is-it}.
+
+\bibitem{werner} C.~Werner. Guitar classification revisited. \url{https://www.christianwerner.net/tech/Guitar-classification-revisited/}.
+
+\bibitem{wernerbinary} C.~Werner. Is this a Les Paul or is it a Strat? \url{https://www.christianwerner.net/tech/Is-this-a-Les-Paul-or-is-it-a-Strat/}.
+
+\bibitem{wilkens} M.~Wilkens. deep-rocking: electric guitar body classification. \url{https://github.com/mwilkens1/deep-rocking}.
+
+\bibitem{guitardetect} GuitarDetect: guitar type classification. \url{https://github.com/m0saan/GuitarDetect}.
+
+\bibitem{sengupta} D.~Sengupta. Electric guitar classification using CNNs. \url{https://debadri3.medium.com/electric-guitar-classification-using-cnns-deep-learning-1f6068e6c110}.
+
+\bibitem{tono2020} I.~Tono, J.~Gallego, Z.~\'Swiderska-Chadaj, and M.~Slater. Guitar segmentation in RGB images using convolutional neural networks. In \textit{Proc.\ CPEE}, 2020.
+
+\bibitem{roboflow} University of Washington. guitars-recognition-system. Roboflow Universe, 2023. \url{https://universe.roboflow.com/university-of-washington-4vqde/guitars-recognition-system}.
+
+\bibitem{deng2009} J.~Deng, W.~Dong, R.~Socher, L.-J.~Li, K.~Li, and L.~Fei-Fei. ImageNet: A large-scale hierarchical image database. In \textit{Proc.\ CVPR}, 2009.
+
+\bibitem{yosinski2014} J.~Yosinski, J.~Clune, Y.~Bengio, and H.~Lipson. How transferable are features in deep neural networks? In \textit{NeurIPS}, 2014.
+
+\bibitem{kornblith2019} S.~Kornblith, J.~Shlens, and Q.~V.~Le. Do better ImageNet models transfer better? In \textit{Proc.\ CVPR}, 2019.
+
+\bibitem{sandler2018} M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C.~Chen. MobileNetV2: Inverted residuals and linear bottlenecks. In \textit{Proc.\ CVPR}, 2018.
+
+\bibitem{howard2019} A.~Howard, M.~Sandler, G.~Chu, L.-C.~Chen, B.~Chen, M.~Tan, W.~Wang, Y.~Zhu, R.~Pang, V.~Vasudevan, Q.~V.~Le, and H.~Adam. Searching for MobileNetV3. In \textit{Proc.\ ICCV}, 2019.
+
+\bibitem{he2016} K.~He, X.~Zhang, S.~Ren, and J.~Sun. Deep residual learning for image recognition. In \textit{Proc.\ CVPR}, 2016.
+
+\bibitem{simonyan2015} K.~Simonyan and A.~Zisserman. Very deep convolutional networks for large-scale image recognition. In \textit{ICLR}, 2015.
+
+\bibitem{liu2022} Z.~Liu, H.~Mao, C.-Y.~Wu, C.~Feichtenhofer, T.~Darrell, and S.~Xie. A ConvNet for the 2020s. In \textit{Proc.\ CVPR}, 2022.
+
+\bibitem{kingma2015} D.~P.~Kingma and J.~Ba. Adam: A method for stochastic optimization. In \textit{ICLR}, 2015.
+
+\bibitem{loshchilov2019} I.~Loshchilov and F.~Hutter. Decoupled weight decay regularization. In \textit{ICLR}, 2019.
+
+\bibitem{cui2019} Y.~Cui, M.~Jia, T.-Y.~Lin, Y.~Song, and S.~Belongie. Class-balanced loss based on effective number of samples. In \textit{Proc.\ CVPR}, 2019.
+
+\bibitem{jacob2018} B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam, and D.~Kalenichenko. Quantization and training of neural networks for efficient integer-arithmetic-only inference. In \textit{Proc.\ CVPR}, 2018.
+
+\bibitem{krishnamoorthi2018} R.~Krishnamoorthi. Quantizing deep convolutional networks for efficient inference: A whitepaper. arXiv:1806.08342, 2018.
+
+\bibitem{sheng2018} T.~Sheng, C.~Feng, S.~Zhuo, X.~Zhang, L.~Shen, and M.~Aleksic. A quantization-friendly separable convolution for MobileNets. In \textit{Workshop on Energy Efficient Machine Learning and Cognitive Computing for Embedded Applications (EMC2)}, 2018.
+
+\bibitem{nagel2019} M.~Nagel, M.~van~Baalen, T.~Blankevoort, and M.~Welling. Data-free quantization through weight equalization and bias correction. In \textit{Proc.\ ICCV}, 2019.
+
+\bibitem{ignatov2019} A.~Ignatov, R.~Timofte, A.~Kulik, S.~Yang, K.~Wang, F.~Baum, M.~Wu, L.~Xu, and L.~Van~Gool. AI Benchmark: All about deep learning on smartphones in 2019. In \textit{ICCV Workshops}, 2019.
+
+\bibitem{hendrycks2017} D.~Hendrycks and K.~Gimpel. A baseline for detecting misclassified and out-of-distribution examples in neural networks. In \textit{ICLR}, 2017.
+
+\bibitem{geifman2017} Y.~Geifman and R.~El-Yaniv. Selective classification for deep neural networks. In \textit{NeurIPS}, 2017.
+
+\bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q.~Weinberger. On calibration of modern neural networks. In \textit{ICML}, 2017.
+
+\bibitem{torralba2011} A.~Torralba and A.~A.~Efros. Unbiased look at dataset bias. In \textit{Proc.\ CVPR}, 2011.
+
+\bibitem{selvaraju2017} R.~R.~Selvaraju, M.~Cogswell, A.~Das, R.~Vedantam, D.~Parikh, and D.~Batra. Grad-CAM: Visual explanations from deep networks via gradient-based localization. In \textit{Proc.\ ICCV}, 2017.
+
+\bibitem{cheng2024} T.~Cheng, L.~Song, Y.~Ge, W.~Liu, X.~Wang, and Y.~Shan. YOLO-World: Real-time open-vocabulary object detection. In \textit{Proc.\ CVPR}, 2024.
+
+\end{thebibliography}
+\end{small}
+
+\end{document}
