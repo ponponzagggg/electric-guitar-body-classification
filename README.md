@@ -133,6 +133,20 @@ Re-scoring the saved checkpoints with this code reproduces every float test numb
 
 Copy the int8 files from `results/device_bench/*_tf/` into `android/guitar/app/src/main/assets/models/` as `base_cnn.tflite`, `mobilenet_v3_small.tflite`, `resnet18.tflite` and `vgg16.tflite`, then build with Android Studio or `gradlew assembleDebug`.
 
+## Model files
+
+Weights are not in git. The course submission archive contains:
+
+| File | Size |
+|---|---:|
+| `results/base_cnn/best.pt` | 0.9 MB |
+| `results/mobilenet_v3_small/best.pt` | 5.9 MB |
+| `results/resnet18/best.pt` | 42.7 MB |
+| `results/convnext_tiny/best.pt` | 106.2 MB |
+| `results/device_bench/*_tf/*_full_integer_quant.tflite` (all five int8 files) | 169 MB |
+
+The VGG-16 PyTorch checkpoint (512 MB) is left out for size; its int8 file, which the app runs, is included. `python scripts/train.py vgg16` retrains it.
+
 ## Report
 
 The final report is in [report/final_report.pdf](report/final_report.pdf) and its source in [report/final_report.tex](report/final_report.tex). The milestone and proposal are in `docs/`.
